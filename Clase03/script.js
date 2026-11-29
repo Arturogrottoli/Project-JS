@@ -12,7 +12,24 @@ JavaScript evalúa las condiciones de arriba hacia abajo y ejecuta el primer
 bloque cuya condición sea verdadera; si ninguna se cumple, ejecuta el "else".
 */
 
-// Repaso 1: if / else if / else
+// Repaso 1: if / else if / else - Nota de un examen (escala 0 a 10)
+// ¿Por qué parseFloat? prompt() SIEMPRE devuelve un string (texto), aunque
+// la persona escriba un número: si ingresa 6, recibimos "6" y no 6.
+// parseFloat convierte ese texto en un número (y acepta decimales, como 6.5;
+// parseInt, en cambio, se quedaría solo con la parte entera).
+// Así nos aseguramos de comparar número contra número en los if de abajo,
+// en vez de depender de que JavaScript convierta el texto por su cuenta.
+const nota = parseFloat(prompt("Ingresá la nota del examen (0 a 10):"));
+
+if (nota < 4) {
+  console.log("Desaprobado");
+} else if (nota < 7) {
+  console.log("Aprobado");
+} else {
+  console.log("Promocionado");
+}
+
+// Repaso 1b: if / else if / else
 const edad = 20;
 
 if (edad < 13) {
@@ -23,23 +40,13 @@ if (edad < 13) {
   console.log("Sos un adulto");
 }
 
-// Repaso 1b: if / else if / else - Nota de un examen (escala 0 a 10)
-const nota = 6;
-
-if (nota < 4) {
-  console.log("Desaprobado");
-} else if (nota < 7) {
-  console.log("Aprobado");
-} else {
-  console.log("Promocionado");
-}
-
 // Repaso 2: bucle for
-console.log("Lista de compras:");
-const listaDeCompras = ["pan", "leche", "huevos", "café"];
+// Ejemplo: la tabla del 5. La variable i arranca en 1, se repite mientras
+// sea menor o igual a 10, y en cada vuelta aumenta en 1 (i++).
+console.log("Tabla del 5:");
 
-for (let i = 0; i < listaDeCompras.length; i++) {
-  console.log(`${i + 1}. ${listaDeCompras[i]}`);
+for (let i = 1; i <= 10; i++) {
+  console.log(`5 x ${i} = ${5 * i}`);
 }
 
 // Repaso 3: bucle while
@@ -55,21 +62,51 @@ while (contador > 0) {
 console.log("¡Despegue!");
 
 // Repaso 4: switch
-// Compara un valor contra distintos casos posibles; es una alternativa más
-// prolija que un if/else if largo cuando comparamos siempre la misma variable.
+/*
+El switch compara UN valor contra distintos casos posibles. Es una
+alternativa más prolija que un if/else if largo cuando comparamos siempre
+la misma variable contra valores fijos.
+
+Cómo funciona paso a paso:
+1) switch (variable): se evalúa el valor que está entre paréntesis.
+2) case valor: JavaScript compara ese valor con cada case, de arriba hacia
+   abajo, usando comparación estricta (===). Por eso "5" no es igual a 5,
+   y "Sábado" no es igual a "sábado".
+3) Cuando encuentra un case que coincide, ejecuta el código que está
+   debajo de él.
+4) break: corta el switch y sale. Si nos olvidamos el break, JavaScript
+   sigue ejecutando el código de los case siguientes aunque no coincidan
+   (esto se llama "fall-through" o "caída").
+5) default: es como el "else" del if. Se ejecuta si ningún case coincidió.
+   Es opcional, pero es buena práctica ponerlo.
+
+Así se vería lo mismo escrito con if/else if:
+  if (diaSemana === "sábado" || diaSemana === "domingo") { ... }
+  else if (diaSemana === "miércoles") { ... }
+  else { ... }
+*/
 const diaSemana = "miércoles";
 
 switch (diaSemana) {
+  // Dos case seguidos sin código ni break en el medio: si es "sábado" no
+  // hay nada que ejecutar, así que "cae" al siguiente case y ejecuta lo
+  // mismo que "domingo". Así agrupamos varios valores con un mismo resultado.
   case "sábado":
   case "domingo":
     console.log("Es fin de semana");
-    break;
+    break; // Sale del switch: no sigue mirando los demás case
+
   case "miércoles":
     console.log("Ya pasamos la mitad de la semana");
     break;
+
+  // Si diaSemana no es ninguno de los anteriores (lunes, martes, jueves,
+  // viernes o cualquier otro texto), se ejecuta el default.
   default:
     console.log("Es un día de semana");
 }
+// Probá cambiar diaSemana por "domingo", "lunes" o "Sábado" (con mayúscula)
+// y fijate qué se imprime en cada caso.
 
 // ==========================================
 // INTRODUCCIÓN A FUNCIONES
@@ -90,18 +127,18 @@ vez que la necesitamos.
 */
 
 // Ejemplo básico: cómo se define y cómo se llama una función
-function saludarBasico() {
-  console.log("Hola, esto es una función básica");
+function anunciarRecreo() {
+  console.log("¡Es hora del recreo!");
 }
 
 // Para que el código de la función se ejecute, hay que "llamarla"
-saludarBasico();
+anunciarRecreo();
 
 // Ejemplo básico matemático: la misma idea, con una cuenta simple
-function sumarBasico() {
-  console.log(2 + 3);
+function mostrarResta() {
+  console.log(10 - 4);
 }
-sumarBasico();
+mostrarResta();
 
 // ==========================================
 // DECLARACIÓN Y EXPRESIÓN DE FUNCIONES
@@ -128,10 +165,10 @@ pegar. Las funciones evitan eso porque permiten:
 // 2) Declaración de función (la forma clásica)
 // Se usa la palabra reservada "function", un nombre, paréntesis para los
 // parámetros y llaves para el cuerpo del código.
-function saludar(nombre) {
-  console.log("Hola, " + nombre + "!");
+function darBienvenida(alumno) {
+  console.log("¡Bienvenido/a al curso, " + alumno + "!");
 }
-saludar("Ana");
+darBienvenida("Martina");
 
 /*
 Características principales de la declaración de función:
@@ -147,15 +184,15 @@ Características principales de la declaración de función:
 // 3) Expresión de función (funciones como valores)
 // En JavaScript las funciones son "ciudadanos de primera clase": se pueden
 // asignar a una variable como cualquier otro valor.
-const despedirse = function (nombre) {
-  console.log("Adiós, " + nombre);
+const desearSuerte = function (alumno) {
+  console.log("¡Suerte en el examen, " + alumno + "!");
 };
-despedirse("Ana");
+desearSuerte("Martina");
 
 /*
 Características principales de la expresión de función:
 - Pueden ser anónimas: la función después del "=" no tiene nombre propio,
-  se la conoce por el nombre de la variable (despedirse).
+  se la conoce por el nombre de la variable (desearSuerte).
 - No tienen hoisting de la misma manera: no se puede llamar a esta función
   antes de la línea donde fue definida.
 */
@@ -163,19 +200,19 @@ Características principales de la expresión de función:
 // 4) El concepto de Hoisting: el "truco de magia" de JavaScript
 
 // Función declarada: se puede llamar ANTES de que aparezca escrita en el archivo
-presentarse();
-function presentarse() {
-  console.log("Hola, soy una función declarada.");
+avisarHorario();
+function avisarHorario() {
+  console.log("La clase empieza a las 19 hs.");
 }
 // Esto funciona por el hoisting, pero no es recomendado: llamar a una
 // función antes de declararla arruina el orden de lectura del código.
 
 // Función expresada: NO se puede llamar antes de ser definida
-// cocinar(); // ❌ Error: "Cannot access 'cocinar' before initialization"
-const cocinar = function () {
-  console.log("Cocinando...");
+// prepararMate(); // ❌ Error: "Cannot access 'prepararMate' before initialization"
+const prepararMate = function () {
+  console.log("Preparando el mate...");
 };
-cocinar();
+prepararMate();
 
 // ==========================================
 // PARÁMETROS, ARGUMENTOS Y RETORNO DE VALORES
@@ -196,10 +233,11 @@ determina el sabor.
   llamamos.
 */
 
-function saludarConNombre(nombre) { // 'nombre' es el parámetro
-  console.log("Hola, " + nombre);
+function pedirCafe(tipoDeCafe) { // 'tipoDeCafe' es el parámetro
+  console.log("Preparando un " + tipoDeCafe);
 }
-saludarConNombre("Julieta"); // "Julieta" es el argumento
+pedirCafe("cortado");    // "cortado" es el argumento
+pedirCafe("capuchino");  // misma función, otro argumento
 
 /*
 2) El retorno de valores: el "output"
@@ -213,12 +251,12 @@ se detiene inmediatamente. Nada de lo que escribas debajo de un return se
 ejecutará.
 */
 
-function duplicar(numero) {
-  return numero * 2; // Envía el resultado hacia afuera
+function triplicar(numero) {
+  return numero * 3; // Envía el resultado hacia afuera
 }
 
-let miResultado = duplicar(5); // miResultado ahora vale 10
-console.log(miResultado);
+let resultadoTriple = triplicar(4); // resultadoTriple ahora vale 12
+console.log(resultadoTriple);
 
 /*
 3) Funciones sin retorno explícito
@@ -228,12 +266,12 @@ causar un "efecto secundario" (side effect), como escribir en pantalla o
 modificar una base de datos, en lugar de calcular un valor.
 */
 
-function mostrarMensaje(mensaje) {
-  console.log(mensaje);
+function anotarEnConsola(texto) {
+  console.log(texto);
   // No hay return: esta función devuelve undefined
 }
 
-const resultadoSinReturn = mostrarMensaje("Este mensaje no devuelve nada");
+const resultadoSinReturn = anotarEnConsola("Esta función muestra algo, pero no devuelve nada");
 console.log(resultadoSinReturn); // undefined
 
 /*
@@ -244,8 +282,8 @@ cuerpo es una sola expresión), lo que las hace ideales para callbacks y
 programación funcional.
 */
 
-const suma = (a, b) => a + b;
-console.log(suma(5, 3)); // Salida: 8
+const multiplicar = (a, b) => a * b;
+console.log(multiplicar(4, 3)); // Salida: 12
 
 // ==========================================
 // 3.2 CREACIÓN Y USO DE FUNCIONES (EJEMPLOS)
@@ -255,44 +293,46 @@ console.log(suma(5, 3)); // Salida: 8
 Ahora que vimos declaración vs expresión, parámetros/argumentos y return,
 vamos a aplicarlo en funciones un poco más completas. La idea de estos
 ejemplos es combinar:
-- Parámetros que reciben datos de entrada (a, b / peso, altura).
+- Parámetros que reciben datos de entrada (total, personas / mínima, máxima).
 - Validación de esos datos antes de operar con ellos.
 - return para devolver un resultado (en vez de solo hacer console.log),
   de forma que quien llama a la función pueda decidir qué hacer con ese
   valor (guardarlo, mostrarlo, seguir operando con él, etc).
 */
 
-// Ejemplo 2: función con parámetros (a, b) y validación antes de retornar
-function dividir(a, b) {
-  if (b === 0) {
-    return "No se puede dividir por cero";
+// Ejemplo 2: función con parámetros y validación antes de retornar
+// Divide la cuenta de una cena entre las personas que fueron.
+function dividirCuenta(total, personas) {
+  if (personas === 0) {
+    return "Tiene que haber al menos una persona";
   }
-  return a / b;
+  return total / personas;
 }
 
-console.log(dividir(10, 2)); // 5
-console.log(dividir(8, 0));  // "No se puede dividir por cero"
+console.log(dividirCuenta(12000, 4)); // 3000
+console.log(dividirCuenta(5000, 0));  // "Tiene que haber al menos una persona"
 
 // Ejemplo 3: función con varios parámetros y varios return (uno por caso)
-function calcularIMC(peso, altura) {
-  const imc = peso / (altura * altura);
-  if (imc < 18.5) return "Bajo peso";
-  if (imc < 25) return "Normal";
-  if (imc < 30) return "Sobrepeso";
-  return "Obesidad";
+// Calcula la temperatura promedio del día y la clasifica.
+function clasificarClima(minima, maxima) {
+  const promedio = (minima + maxima) / 2;
+  if (promedio < 10) return "Frío";
+  if (promedio < 20) return "Templado";
+  if (promedio < 30) return "Calor";
+  return "Mucho calor";
 }
 
-console.log(calcularIMC(68, 1.7)); // Normal
+console.log(clasificarClima(12, 24)); // Templado (promedio 18)
 
 // No todo el input/output tiene que ser por consola: prompt() le pide datos
 // a la persona usuaria y alert() le muestra un resultado en una ventana.
-function pedirIMC() {
-  const pesoIngresado = parseFloat(prompt("Ingresá tu peso en kg:"));
-  const alturaIngresada = parseFloat(prompt("Ingresá tu altura en metros:"));
-  const categoria = calcularIMC(pesoIngresado, alturaIngresada);
-  alert(`Tu categoría de IMC es: ${categoria}`);
+function pedirClima() {
+  const minimaIngresada = parseFloat(prompt("Ingresá la temperatura mínima del día:"));
+  const maximaIngresada = parseFloat(prompt("Ingresá la temperatura máxima del día:"));
+  const categoria = clasificarClima(minimaIngresada, maximaIngresada);
+  alert(`El clima de hoy es: ${categoria}`);
 }
-// Para probarla, llamá pedirIMC() desde la consola del navegador.
+// Para probarla, llamá pedirClima() desde la consola del navegador.
 
 // ==========================================
 // 3.3 SCOPE: ÁMBITO GLOBAL Y LOCAL
@@ -319,13 +359,13 @@ dentro del código: en qué partes del programa es "visible" y se puede usar.
 // Una variable declarada fuera de cualquier función pertenece al scope
 // global. Está disponible para todo el script: cualquier función puede
 // leerla.
-const nombreAplicacion = "Mi Super App";
+const nombreDelCurso = "JavaScript Flex";
 
-function mostrarBienvenida() {
+function mostrarCurso() {
   // Podemos acceder a la variable global desde acá adentro
-  console.log("Bienvenido a " + nombreAplicacion);
+  console.log("Estás cursando " + nombreDelCurso);
 }
-mostrarBienvenida(); // Bienvenido a Mi Super App
+mostrarCurso(); // Estás cursando JavaScript Flex
 
 /*
 El peligro de los globales: tener demasiadas variables globales es una mala
@@ -339,22 +379,22 @@ práctica ("contaminación del scope global") porque:
 // 3) Scope local: tu "habitación privada"
 // Se crea cada vez que definís una función o un bloque {}. Las variables
 // declaradas ahí solo existen "dentro" de ese espacio.
-function calcularImpuesto(monto) {
-  let tasa = 0.21; // Variable LOCAL a la función
-  return monto * tasa;
+function calcularPropina(monto) {
+  let porcentaje = 0.1; // Variable LOCAL a la función
+  return monto * porcentaje;
 }
-console.log(calcularImpuesto(100)); // 21
-// console.log(tasa); // ❌ ERROR: Uncaught ReferenceError: tasa is not defined
+console.log(calcularPropina(5000)); // 500
+// console.log(porcentaje); // ❌ ERROR: Uncaught ReferenceError: porcentaje is not defined
 
 // 4) Scope de bloque: el poder de let y const
 // Un bloque es cualquier cosa rodeada por llaves {}, como un if, un for o
 // un while. Las variables let/const declaradas ahí solo son visibles
 // dentro de esas llaves.
 if (true) {
-  const saludoBloque = "Hola, estoy atrapado en el bloque";
-  console.log(saludoBloque); // Funciona
+  const mensajeSecreto = "Solo existo dentro de estas llaves";
+  console.log(mensajeSecreto); // Funciona
 }
-// console.log(saludoBloque); // ❌ ERROR: saludoBloque no está definido
+// console.log(mensajeSecreto); // ❌ ERROR: mensajeSecreto no está definido
 
 /*
 5) Acceso y aislamiento de datos
@@ -364,40 +404,41 @@ no puede mirar "hacia adentro" (scopes inferiores).
 
 // Lexical scope: las funciones anidadas acceden a las variables de su
 // scope exterior.
-const usuarioActual = "Juan"; // Global
-function exterior() {
-  const mensaje = "Hola"; // Local de exterior
+const cumpleanera = "Sofía"; // Global
+function organizarFiesta() {
+  const lugar = "el quincho"; // Local de organizarFiesta
 
-  function interior() {
-    // interior tiene acceso a su propio scope, al de 'exterior' y al global
-    console.log(mensaje, usuarioActual);
+  function armarInvitacion() {
+    // armarInvitacion tiene acceso a su propio scope, al de
+    // 'organizarFiesta' y al global
+    console.log("Cumple de " + cumpleanera + " en " + lugar);
   }
 
-  interior();
+  armarInvitacion();
 }
-exterior(); // Hola Juan
+organizarFiesta(); // Cumple de Sofía en el quincho
 
 // Shadowing: una variable local con el mismo nombre que una global la
 // "sombrea" dentro de su propio scope, sin modificar la global.
-const colorFavorito = "azul"; // Global
+const bebida = "agua"; // Global
 
-function cambiarColor() {
-  const colorFavorito = "rojo"; // Local (shadowing)
-  console.log(colorFavorito); // Imprime "rojo"
+function pedirBebida() {
+  const bebida = "jugo de naranja"; // Local (shadowing)
+  console.log(bebida); // Imprime "jugo de naranja"
 }
-cambiarColor();
-console.log(colorFavorito); // Imprime "azul" (la global no fue modificada)
+pedirBebida();
+console.log(bebida); // Imprime "agua" (la global no fue modificada)
 
 // Extra: var vs let dentro de un bloque
 // var tiene scope de función (o global), no de bloque: "se escapa" del if.
 // let sí respeta el scope de bloque.
 if (true) {
-  var conVar = "Var dentro del if";
-  let conLet = "Let dentro del if";
-  console.log(conVar, conLet); // Ambas funcionan acá adentro
+  var frutaConVar = "manzana";
+  let frutaConLet = "banana";
+  console.log(frutaConVar, frutaConLet); // Ambas funcionan acá adentro
 }
-console.log(conVar); // ⚠️ Funciona (peligroso): var se escapó del bloque
-// console.log(conLet); // ❌ ERROR: conLet no está definido acá afuera
+console.log(frutaConVar); // ⚠️ Funciona (peligroso): var se escapó del bloque
+// console.log(frutaConLet); // ❌ ERROR: frutaConLet no está definido acá afuera
 
 /*
 6) Síntesis
@@ -417,82 +458,84 @@ console.log(conVar); // ⚠️ Funciona (peligroso): var se escapó del bloque
 
 /*
 Las funciones flecha ya aparecieron en el punto 4 de "Parámetros, argumentos
-y retorno de valores" (el ejemplo de suma). Esta sección es refuerzo/repaso
+y retorno de valores" (el ejemplo de multiplicar). Esta sección es refuerzo/repaso
 opcional del mismo concepto, no teoría nueva:
 - Las funciones anónimas no tienen nombre y se suelen guardar en variables o usar como argumentos.
 - Las funciones flecha (arrow) tienen una sintaxis más compacta y no tienen su propio "this".
 - Son útiles para callbacks o funciones simples.
 */
 
-// Arrow function para calcular potencia
-const calcularPotencia = (base, exponente) => Math.pow(base, exponente);
-console.log(calcularPotencia(2, 3)); // 8
+// Arrow function para calcular el área de un rectángulo
+const calcularAreaRectangulo = (base, altura) => base * altura;
+console.log(calcularAreaRectangulo(4, 5)); // 20
 
-// Arrow function con map, para generar saludos a partir de una lista
-const nombresInvitados = ["Ana", "Luis", "Pedro"];
-const saludosInvitados = nombresInvitados.map(nombre => `Hola ${nombre}`);
-console.log(saludosInvitados);
+// Arrow function con un solo parámetro: no hacen falta los paréntesis
+const felicitar = alumno => `¡Felicitaciones, ${alumno}!`;
+console.log(felicitar("Tomás"));  // ¡Felicitaciones, Tomás!
+console.log(felicitar("Lucía"));  // ¡Felicitaciones, Lucía!
+console.log(felicitar("Bruno"));  // ¡Felicitaciones, Bruno!
 
-// Comparación entre función tradicional, función anónima y arrow function
-function funcionTradicional() {
-  return "Función tradicional";
+// Comparación: la MISMA tarea (pasar horas a minutos) escrita de las 3 formas
+function horasAMinutosTradicional(horas) {
+  return horas * 60;
 }
 
-const funcionAnonima = function () {
-  return "Función anónima";
+const horasAMinutosAnonima = function (horas) {
+  return horas * 60;
 };
 
-const funcionFlecha = () => "Arrow function";
+const horasAMinutosFlecha = horas => horas * 60;
 
-console.log(funcionTradicional());
-console.log(funcionAnonima());
-console.log(funcionFlecha());
+console.log(horasAMinutosTradicional(2)); // 120
+console.log(horasAMinutosAnonima(2));     // 120
+console.log(horasAMinutosFlecha(2));      // 120
 
 // ✅ 3.5 Actividad práctica
 // Consigna: Crear un algoritmo utilizando funciones con entrada de datos, procesamiento y salida
 
-// 🟢 Parte 1 - Crear una función que solicite los datos de entrada
-function solicitarDatos() {
-  const nombre = prompt("¿Cuál es tu nombre?");
-  const edad = parseInt(prompt("¿Cuál es tu edad?"));
-  return { nombre, edad };
+// 🟢 Parte 1 - Crear funciones que soliciten los datos de entrada
+// Una función puede devolver un solo valor con return, así que usamos una
+// función para pedir el nombre y otra para pedir las horas de estudio.
+function solicitarNombre() {
+  return prompt("¿Cuál es tu nombre?");
+}
+
+function solicitarHorasDeEstudio() {
+  return parseInt(prompt("¿Cuántas horas por semana estudiás JavaScript?"));
 }
 
 // 🟢 Parte 2 - Crear una función que procese la información obtenida
-const procesarEdad = (edad) => {
-  if (edad < 18) return "menor de edad";
-  if (edad >= 18 && edad < 60) return "adulto";
-  return "adulto mayor";
+const procesarHoras = (horas) => {
+  if (horas < 3) return "te conviene dedicarle un poco más de tiempo";
+  if (horas >= 3 && horas < 8) return "vas a muy buen ritmo";
+  return "¡le estás poniendo muchísima dedicación!";
 };
 
 // 🟢 Parte 3 - Crear una función para mostrar el resultado final
-const mostrarResultadoFinal = function (usuario, categoria) {
-  return `Hola ${usuario}, sos ${categoria}.`;
+const mostrarResultadoFinal = function (usuario, evaluacion) {
+  return `Hola ${usuario}, ${evaluacion}`;
 };
 
 // Función para iniciar la actividad completa
 function iniciarActividad() {
   console.log("🚀 Iniciando actividad completa...");
 
-  try {
-    const datos = solicitarDatos();
+  const nombre = solicitarNombre();
+  const horas = solicitarHorasDeEstudio();
 
-    if (!datos.nombre || isNaN(datos.edad)) {
-      console.log("❌ Datos inválidos ingresados");
-      return;
-    }
-
-    console.log(`📝 Paso 1 - Entrada: Nombre: "${datos.nombre}", Edad: ${datos.edad}`);
-
-    const categoria = procesarEdad(datos.edad);
-    console.log(`✅ Paso 2 - Procesamiento: Edad ${datos.edad} → ${categoria}`);
-
-    const resultado = mostrarResultadoFinal(datos.nombre, categoria);
-    console.log(`🎯 Paso 3 - Resultado: ${resultado}`);
-    alert(resultado);
-  } catch (error) {
-    console.log("❌ Error en la actividad: " + error.message);
+  if (!nombre || isNaN(horas)) {
+    console.log("❌ Datos inválidos ingresados");
+    return;
   }
+
+  console.log(`📝 Paso 1 - Entrada: Nombre: "${nombre}", Horas: ${horas}`);
+
+  const evaluacion = procesarHoras(horas);
+  console.log(`✅ Paso 2 - Procesamiento: ${horas} horas → ${evaluacion}`);
+
+  const resultado = mostrarResultadoFinal(nombre, evaluacion);
+  console.log(`🎯 Paso 3 - Resultado: ${resultado}`);
+  alert(resultado);
 }
 // Para probarla, llamá iniciarActividad() desde la consola del navegador.
 
@@ -517,15 +560,16 @@ for (let j = 0; j < 3; j++) {
   }, 100);
 }
 
-// Demostración de arrow functions con arrays
-const numerosDemo = [1, 2, 3, 4, 5];
+// Demostración de arrow functions combinadas con un bucle for
+const doble = num => num * 2;
+const esPar = num => num % 2 === 0;
 
-const duplicados = numerosDemo.map(num => num * 2);
-const pares = numerosDemo.filter(num => num % 2 === 0);
-const sumaTotal = numerosDemo.reduce((acc, num) => acc + num, 0);
+let sumaTotal = 0;
 
-console.log(`Array original: [${numerosDemo.join(', ')}]`);
-console.log(`Duplicados: [${duplicados.join(', ')}]`);
-console.log(`Pares: [${pares.join(', ')}]`);
-console.log(`Suma total: ${sumaTotal}`);
+for (let n = 1; n <= 5; n++) {
+  console.log(`Número: ${n} | Doble: ${doble(n)} | ¿Es par?: ${esPar(n)}`);
+  sumaTotal = sumaTotal + n;
+}
+
+console.log(`Suma total del 1 al 5: ${sumaTotal}`);
 
