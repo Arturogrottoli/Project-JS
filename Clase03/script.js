@@ -316,15 +316,15 @@ Algunas reglas a tener en cuenta:
 - Si llamamos a la función sin pasarle un argumento, ese parámetro vale
   undefined.
 - Gracias a los parámetros, la misma función sirve para distintos datos:
-  no hace falta una función para cada café, alcanza con una que reciba
-  el tipo de café.
+  no hace falta una función para cada gusto de pizza, alcanza con una que
+  reciba el gusto.
 */
 
-function pedirCafe(tipoDeCafe) { // 'tipoDeCafe' es el parámetro
-  console.log("Preparando un " + tipoDeCafe);
+function pedirPizza(gusto) { // 'gusto' es el parámetro
+  console.log("Saliendo una pizza de " + gusto + " 🍕");
 }
-pedirCafe("cortado");    // "cortado" es el argumento
-pedirCafe("capuchino");  // misma función, otro argumento
+pedirPizza("muzzarella"); // "muzzarella" es el argumento
+pedirPizza("napolitana"); // misma función, otro argumento
 
 /*
 2) El retorno de valores: el "output"
@@ -348,14 +348,85 @@ el return es la respuesta, y la llamada "se reemplaza" por ese valor.
 Por ejemplo, triplicar(4) + 1 es lo mismo que 12 + 1.
 
 Una función devuelve UN solo valor con return.
+
+¿Qué se puede devolver?
+- Cualquier tipo de dato: un número, un texto (string), un booleano
+  (true / false), etc.
+- También el resultado de una expresión: return precio * 2; primero
+  calcula la cuenta y después devuelve el resultado.
+- Si escribimos return; solo (sin nada al lado), la función se corta y
+  devuelve undefined.
+
+¿Qué pasa con el valor devuelto?
+Si llamamos a la función y no hacemos nada con lo que devuelve (no lo
+guardamos, no lo mostramos, no lo usamos), ese valor se pierde. El return
+no muestra nada por sí solo: si queremos verlo, hay que hacer, por
+ejemplo, console.log(triplicar(4)).
 */
 
+// Ejemplo A: el valor devuelto se guarda en una variable
 function triplicar(numero) {
   return numero * 3; // Envía el resultado hacia afuera
 }
 
 let resultadoTriple = triplicar(4); // resultadoTriple ahora vale 12
 console.log(resultadoTriple);
+
+// La llamada se puede usar directamente dentro de una cuenta:
+console.log(triplicar(4) + 1); // 13 (es lo mismo que 12 + 1)
+
+// Ejemplo B: devolver un texto
+function armarSaludo(nombre) {
+  return "¡Hola, " + nombre + "! Bienvenido/a a la pizzería";
+}
+
+const saludoCliente = armarSaludo("Valentina");
+console.log(saludoCliente); // ¡Hola, Valentina! Bienvenido/a a la pizzería
+
+// Ejemplo C: devolver un booleano (true / false) y usarlo en un if
+function alcanzaParaPizza(plata, precioPizza) {
+  return plata >= precioPizza; // la comparación ya da true o false
+}
+
+if (alcanzaParaPizza(10000, 8500)) {
+  console.log("¡Alcanza! Pedimos la pizza");
+} else {
+  console.log("No alcanza, mejor otro día");
+}
+
+// Ejemplo D: usar lo que devuelve una función como argumento de otra
+function calcularPrecioConEnvio(precio) {
+  return precio + 1500; // el envío cuesta $1500
+}
+
+function aplicarDescuento(precio) {
+  return precio * 0.9; // 10% de descuento
+}
+
+// Primero se resuelve calcularPrecioConEnvio(8500), que devuelve 10000,
+// y ese 10000 se le pasa a aplicarDescuento, que devuelve 9000.
+const precioFinal = aplicarDescuento(calcularPrecioConEnvio(8500));
+console.log("Precio final: $" + precioFinal); // Precio final: $9000
+
+// Ejemplo E: lo que está debajo del return NUNCA se ejecuta
+function probarReturn() {
+  return "Esto sí se devuelve";
+  console.log("Esto nunca se va a ver"); // código inalcanzable
+}
+console.log(probarReturn()); // Esto sí se devuelve
+
+// Ejemplo F: console.log vs return, lado a lado
+function mostrarDoble(numero) {
+  console.log(numero * 2); // solo MUESTRA, no devuelve nada
+}
+
+function devolverDoble(numero) {
+  return numero * 2; // DEVUELVE el valor para poder usarlo
+}
+
+const conLog = mostrarDoble(5);       // imprime 10, pero conLog vale undefined
+const conReturn = devolverDoble(5);   // no imprime nada, pero conReturn vale 10
+console.log(conLog, conReturn);       // undefined 10
 
 /*
 3) Funciones sin retorno explícito
@@ -408,7 +479,7 @@ console.log(multiplicar(4, 3)); // Salida: 12
 Ahora que vimos declaración vs expresión, parámetros/argumentos y return,
 vamos a aplicarlo en funciones un poco más completas. La idea de estos
 ejemplos es combinar:
-- Parámetros que reciben datos de entrada (total, personas / mínima, máxima).
+- Parámetros que reciben datos de entrada (total, personas / notaExamen).
 - Validación de esos datos antes de operar con ellos.
 - return para devolver un resultado (en vez de solo hacer console.log),
   de forma que quien llama a la función pueda decidir qué hacer con ese
@@ -437,27 +508,30 @@ function dividirCuenta(total, personas) {
 console.log(dividirCuenta(12000, 4)); // 3000
 console.log(dividirCuenta(5000, 0));  // "Tiene que haber al menos una persona"
 
-// Ejemplo 3: función con varios parámetros y varios return (uno por caso)
-// Calcula la temperatura promedio del día y la clasifica.
-function clasificarClima(minima, maxima) {
-  const promedio = (minima + maxima) / 2;
-  if (promedio < 10) return "Frío";
-  if (promedio < 20) return "Templado";
-  if (promedio < 30) return "Calor";
-  return "Mucho calor";
+// Ejemplo 3: varios return (uno por caso)
+// Es el mismo if / else if / else del Repaso 1 (la nota del examen), pero
+// ahora metido dentro de una función. Diferencias con el repaso:
+// - La nota llega por parámetro, así que podemos clasificar CUALQUIER nota
+//   llamando a la función, sin repetir los if cada vez.
+// - En vez de hacer console.log, la función DEVUELVE el resultado con
+//   return, y quien la llama decide qué hacer con él.
+// - Como cada return corta la función, no hacen falta los else: si la nota
+//   es menor a 4, devuelve "Desaprobado" y ya no mira lo de abajo.
+function clasificarNota(notaExamen) {
+  if (notaExamen < 4) return "Desaprobado";
+  if (notaExamen < 7) return "Aprobado";
+  return "Promocionado";
 }
 
-console.log(clasificarClima(12, 24)); // Templado (promedio 18)
+console.log(clasificarNota(2));   // Desaprobado
+console.log(clasificarNota(6.5)); // Aprobado
+console.log(clasificarNota(9));   // Promocionado
 
-// No todo el input/output tiene que ser por consola: prompt() le pide datos
-// a la persona usuaria y alert() le muestra un resultado en una ventana.
-function pedirClima() {
-  const minimaIngresada = parseFloat(prompt("Ingresá la temperatura mínima del día:"));
-  const maximaIngresada = parseFloat(prompt("Ingresá la temperatura máxima del día:"));
-  const categoria = clasificarClima(minimaIngresada, maximaIngresada);
-  alert(`El clima de hoy es: ${categoria}`);
-}
-// Para probarla, llamá pedirClima() desde la consola del navegador.
+// Igual que en el repaso, pedimos la nota con prompt() y la convertimos a
+// número con parseFloat. Ahora, en vez de escribir todos los if acá,
+// le pasamos la nota a la función y ella nos devuelve el resultado.
+const notaIngresada = parseFloat(prompt("Ingresá otra nota del examen (0 a 10):"));
+console.log(clasificarNota(notaIngresada));
 
 // ==========================================
 // 3.3 SCOPE: ÁMBITO GLOBAL Y LOCAL
@@ -493,13 +567,13 @@ hasta llegar al global. Si no está en ningún lado, da error
 // Una variable declarada fuera de cualquier función pertenece al scope
 // global. Está disponible para todo el script: cualquier función puede
 // leerla.
-const nombreDelCurso = "JavaScript Flex";
+const nombreTienda = "Mi Tienda Online";
 
-function mostrarCurso() {
+function mostrarSaludoTienda() {
   // Podemos acceder a la variable global desde acá adentro
-  console.log("Estás cursando " + nombreDelCurso);
+  console.log("Bienvenido a " + nombreTienda);
 }
-mostrarCurso(); // Estás cursando JavaScript Flex
+mostrarSaludoTienda(); // Bienvenido a Mi Tienda Online
 
 /*
 El peligro de los globales: tener demasiadas variables globales es una mala
@@ -510,7 +584,7 @@ práctica ("contaminación del scope global") porque:
   rastrear qué parte del código la modificó.
 Regla práctica: declarar las variables en el scope más chico posible, es
 decir, lo más cerca de donde se usan. Las globales, solo para datos que
-de verdad tiene que conocer todo el programa (como el nombre del curso).
+de verdad tiene que conocer todo el programa (como el nombre de la tienda).
 */
 
 // 3) Scope local: tu "habitación privada"
@@ -518,25 +592,25 @@ de verdad tiene que conocer todo el programa (como el nombre del curso).
 // declaradas ahí solo existen "dentro" de ese espacio.
 // Las variables locales de una función se crean cada vez que la función
 // se llama y desaparecen cuando termina. Los parámetros también son
-// variables locales: 'monto' solo existe dentro de calcularPropina.
+// variables locales: 'precio' solo existe dentro de calcularDescuento.
 // Ventaja: dos funciones distintas pueden tener una variable local con el
 // mismo nombre sin pisarse entre sí.
-function calcularPropina(monto) {
-  let porcentaje = 0.1; // Variable LOCAL a la función
-  return monto * porcentaje;
+function calcularDescuento(precio) {
+  let descuento = 0.15; // Variable LOCAL a la función
+  return precio * descuento;
 }
-console.log(calcularPropina(5000)); // 500
-// console.log(porcentaje); // ❌ ERROR: Uncaught ReferenceError: porcentaje is not defined
+console.log(calcularDescuento(200)); // 30
+// console.log(descuento); // ❌ ERROR: Uncaught ReferenceError: descuento is not defined
 
 // 4) Scope de bloque: el poder de let y const
 // Un bloque es cualquier cosa rodeada por llaves {}, como un if, un for o
 // un while. Las variables let/const declaradas ahí solo son visibles
 // dentro de esas llaves.
 if (true) {
-  const mensajeSecreto = "Solo existo dentro de estas llaves";
-  console.log(mensajeSecreto); // Funciona
+  const mensajeBloque = "Hola, solo existo dentro de este bloque";
+  console.log(mensajeBloque); // Funciona
 }
-// console.log(mensajeSecreto); // ❌ ERROR: mensajeSecreto no está definido
+// console.log(mensajeBloque); // ❌ ERROR: mensajeBloque no está definido
 
 /*
 5) Acceso y aislamiento de datos
@@ -555,30 +629,30 @@ puede ver lo que hay adentro de una caja cerrada.
 
 // Lexical scope: las funciones anidadas acceden a las variables de su
 // scope exterior.
-const cumpleanera = "Sofía"; // Global
-function organizarFiesta() {
-  const lugar = "el quincho"; // Local de organizarFiesta
+const usuarioLogueado = "María"; // Global
+function funcionExterna() {
+  const saludo = "Buen día"; // Local de funcionExterna
 
-  function armarInvitacion() {
-    // armarInvitacion tiene acceso a su propio scope, al de
-    // 'organizarFiesta' y al global
-    console.log("Cumple de " + cumpleanera + " en " + lugar);
+  function funcionInterna() {
+    // funcionInterna tiene acceso a su propio scope, al de
+    // 'funcionExterna' y al global
+    console.log(saludo, usuarioLogueado);
   }
 
-  armarInvitacion();
+  funcionInterna();
 }
-organizarFiesta(); // Cumple de Sofía en el quincho
+funcionExterna(); // Buen día María
 
 // Shadowing: una variable local con el mismo nombre que una global la
 // "sombrea" dentro de su propio scope, sin modificar la global.
-const bebida = "agua"; // Global
+const animalFavorito = "perro"; // Global
 
-function pedirBebida() {
-  const bebida = "jugo de naranja"; // Local (shadowing)
-  console.log(bebida); // Imprime "jugo de naranja"
+function cambiarAnimal() {
+  const animalFavorito = "gato"; // Local (shadowing)
+  console.log(animalFavorito); // Imprime "gato"
 }
-pedirBebida();
-console.log(bebida); // Imprime "agua" (la global no fue modificada)
+cambiarAnimal();
+console.log(animalFavorito); // Imprime "perro" (la global no fue modificada)
 
 // Extra: var vs let dentro de un bloque
 // var tiene scope de función (o global), no de bloque: "se escapa" del if.
@@ -588,12 +662,12 @@ console.log(bebida); // Imprime "agua" (la global no fue modificada)
 // var justamente por este comportamiento, que genera errores difíciles
 // de encontrar.
 if (true) {
-  var frutaConVar = "manzana";
-  let frutaConLet = "banana";
-  console.log(frutaConVar, frutaConLet); // Ambas funcionan acá adentro
+  var variableVar = "Soy var dentro del if";
+  let variableLet = "Soy let dentro del if";
+  console.log(variableVar, variableLet); // Ambas funcionan acá adentro
 }
-console.log(frutaConVar); // ⚠️ Funciona (peligroso): var se escapó del bloque
-// console.log(frutaConLet); // ❌ ERROR: frutaConLet no está definido acá afuera
+console.log(variableVar); // ⚠️ Funciona (peligroso): var se escapó del bloque
+// console.log(variableLet); // ❌ ERROR: variableLet no está definido acá afuera
 
 /*
 6) Síntesis
