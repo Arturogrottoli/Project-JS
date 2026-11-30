@@ -3,13 +3,20 @@
 // ==========================================
 
 /*
-Antes de arrancar con funciones, repasamos rápido dos temas de la clase anterior
-con ejemplos cotidianos y sencillos.
+Antes de arrancar con funciones, repasamos rápido los temas de la clase
+anterior (condicionales y ciclos) con ejemplos cotidianos y sencillos. Los
+vamos a seguir usando todo el tiempo, ahora DENTRO de las funciones.
 
 if / else if / else:
 Permiten ejecutar distintos bloques de código según se cumpla una condición.
 JavaScript evalúa las condiciones de arriba hacia abajo y ejecuta el primer
 bloque cuya condición sea verdadera; si ninguna se cumple, ejecuta el "else".
+- Solo se ejecuta UN bloque: en cuanto una condición da true, los else if
+  que siguen ni se miran.
+- Por eso el orden importa: conviene ir de la condición más restrictiva a
+  la más general (fijate que en la nota primero preguntamos "< 4" y después
+  "< 7"; si fuera al revés, un 2 entraría en "Aprobado").
+- El "else" es opcional y no lleva condición: es el "en cualquier otro caso".
 */
 
 // Repaso 1: if / else if / else - Nota de un examen (escala 0 a 10)
@@ -41,6 +48,18 @@ if (edad < 13) {
 }
 
 // Repaso 2: bucle for
+/*
+El for repite un bloque de código una cantidad de veces que conocemos de
+antemano. Entre los paréntesis tiene 3 partes separadas por punto y coma:
+  for (inicio; condición; actualización) { ... }
+1) Inicio (let i = 1): se ejecuta UNA sola vez, al principio. Crea la
+   variable contadora.
+2) Condición (i <= 10): se revisa ANTES de cada vuelta. Si es true, se
+   ejecuta el bloque; si es false, el ciclo termina.
+3) Actualización (i++): se ejecuta al FINAL de cada vuelta. i++ es lo
+   mismo que i = i + 1.
+Cada repetición del bloque se llama "iteración".
+*/
 // Ejemplo: la tabla del 5. La variable i arranca en 1, se repite mientras
 // sea menor o igual a 10, y en cada vuelta aumenta en 1 (i++).
 console.log("Tabla del 5:");
@@ -50,8 +69,19 @@ for (let i = 1; i <= 10; i++) {
 }
 
 // Repaso 3: bucle while
-// Se repite mientras la condición sea verdadera; hay que actualizar la
-// variable dentro del bucle para que en algún momento se corte.
+/*
+El while repite un bloque MIENTRAS la condición sea verdadera. Solo tiene
+la condición entre paréntesis: el inicio va antes del ciclo y la
+actualización va adentro del bloque.
+- ¿Cuándo usar while en vez de for? Cuando no sabemos de antemano cuántas
+  vueltas va a dar (por ejemplo: "seguir pidiendo un dato hasta que sea
+  válido").
+- ¡Cuidado con el ciclo infinito! Si nunca actualizamos la variable de la
+  condición (acá, contador--), la condición siempre es true y el programa
+  se queda trabado repitiendo para siempre.
+- Si la condición es false desde el principio, el bloque no se ejecuta
+  ni una vez.
+*/
 console.log("Cuenta regresiva:");
 let contador = 3;
 
@@ -119,16 +149,33 @@ realizar una tarea específica. En vez de escribir la misma lógica muchas
 veces, la escribimos una sola vez dentro de una función y la "llamamos" cada
 vez que la necesitamos.
 
+Una forma de pensarla: una función es como una receta. La receta se escribe
+una vez (definición) y después se puede cocinar todas las veces que
+queramos (llamada). Escribir la receta no cocina nada: hay que seguirla.
+
 ¿Para qué se usan?
 - Reutilizar código: escribimos la lógica una vez y la usamos muchas veces.
 - Modularizar: dividimos un problema grande en piezas chicas y manejables.
 - Abstraer: usamos una función (ej: enviarEmail()) sin necesidad de recordar
   cada línea de código interna cada vez que la llamamos.
+- Mantener: si hay que corregir o cambiar algo, se cambia en un solo lugar
+  (dentro de la función) y el cambio impacta en todos lados donde se usa.
+
+Dos momentos clave de toda función:
+1) Definirla: le decimos a JavaScript qué tiene que hacer. Acá todavía NO
+   se ejecuta nada.
+2) Llamarla (o "invocarla"): escribimos su nombre seguido de paréntesis,
+   por ejemplo anunciarRecreo(). Recién ahí se ejecuta el código de adentro.
+   Si escribimos el nombre sin paréntesis, no se ejecuta.
+
+Ya veníamos usando funciones sin saberlo: console.log(), prompt(),
+alert() y parseFloat() son funciones que ya trae JavaScript. Ahora vamos a
+aprender a crear las nuestras.
 */
 
 // Ejemplo básico: cómo se define y cómo se llama una función
 function anunciarRecreo() {
-  console.log("¡Es hora del recreo!");
+  alert("¡Es hora del recreo!");
 }
 
 // Para que el código de la función se ejecute, hay que "llamarla"
@@ -163,8 +210,19 @@ pegar. Las funciones evitan eso porque permiten:
 */
 
 // 2) Declaración de función (la forma clásica)
-// Se usa la palabra reservada "function", un nombre, paréntesis para los
-// parámetros y llaves para el cuerpo del código.
+/*
+Partes de una declaración de función:
+  function nombreDeLaFuncion(parametros) {
+    // cuerpo: las instrucciones que se ejecutan al llamarla
+  }
+- function: palabra reservada que le avisa a JavaScript que viene una función.
+- Nombre: conviene que sea un verbo que describa lo que hace (darBienvenida,
+  calcularTotal, mostrarResultado) y se escribe en camelCase, igual que las
+  variables.
+- Paréntesis (): adentro van los parámetros (los datos que recibe). Si no
+  recibe ninguno, igual se escriben vacíos.
+- Llaves {}: delimitan el cuerpo de la función.
+*/
 function darBienvenida(alumno) {
   console.log("¡Bienvenido/a al curso, " + alumno + "!");
 }
@@ -195,9 +253,26 @@ Características principales de la expresión de función:
   se la conoce por el nombre de la variable (desearSuerte).
 - No tienen hoisting de la misma manera: no se puede llamar a esta función
   antes de la línea donde fue definida.
+- Llevan punto y coma al final (después de la llave de cierre), porque en
+  realidad es una asignación a una variable, igual que const x = 5;
+- Se suelen guardar en const, para que la variable no se pueda reasignar
+  por error y perder la función.
+
+¿Cuál conviene usar? Las dos hacen lo mismo. La diferencia principal está
+en el hoisting (lo vemos a continuación). Lo importante es elegir un estilo
+y ser consistentes dentro del mismo proyecto.
 */
 
 // 4) El concepto de Hoisting: el "truco de magia" de JavaScript
+/*
+Antes de ejecutar el código línea por línea, JavaScript hace una "primera
+pasada" por el archivo y registra todas las declaraciones de función.
+Por eso, cuando llega el momento de ejecutar, ya las conoce aunque estén
+escritas más abajo.
+Con las funciones expresadas eso no pasa: la variable (const) existe, pero
+no tiene la función guardada hasta que se ejecuta la línea de la
+asignación. Si la llamamos antes, da error.
+*/
 
 // Función declarada: se puede llamar ANTES de que aparezca escrita en el archivo
 avisarHorario();
@@ -231,6 +306,18 @@ determina el sabor.
   función. Son como "huecos" o etiquetas.
 - Argumentos: son los valores reales que le pasamos a la función cuando la
   llamamos.
+
+Algunas reglas a tener en cuenta:
+- Dentro de la función, el parámetro se usa como una variable más, que
+  toma el valor del argumento que le pasaron.
+- Una función puede tener varios parámetros separados por coma, por
+  ejemplo (total, personas). Los argumentos se asignan EN ORDEN: el
+  primer argumento va al primer parámetro, el segundo al segundo, etc.
+- Si llamamos a la función sin pasarle un argumento, ese parámetro vale
+  undefined.
+- Gracias a los parámetros, la misma función sirve para distintos datos:
+  no hace falta una función para cada café, alcanza con una que reciba
+  el tipo de café.
 */
 
 function pedirCafe(tipoDeCafe) { // 'tipoDeCafe' es el parámetro
@@ -249,6 +336,18 @@ usamos la palabra clave return.
 Regla de oro: cuando el motor de JavaScript encuentra un return, la función
 se detiene inmediatamente. Nada de lo que escribas debajo de un return se
 ejecutará.
+
+Diferencia clave entre console.log y return:
+- console.log MUESTRA un valor en la consola, pero el programa no lo puede
+  volver a usar.
+- return DEVUELVE el valor a quien llamó la función. Ese valor se puede
+  guardar en una variable, usar en una cuenta, en un if o pasarlo a otra
+  función.
+Pensalo así: llamar a una función con return es como hacerle una pregunta;
+el return es la respuesta, y la llamada "se reemplaza" por ese valor.
+Por ejemplo, triplicar(4) + 1 es lo mismo que 12 + 1.
+
+Una función devuelve UN solo valor con return.
 */
 
 function triplicar(numero) {
@@ -264,6 +363,10 @@ console.log(resultadoTriple);
 esa función devuelva undefined. Estas funciones se usan generalmente para
 causar un "efecto secundario" (side effect), como escribir en pantalla o
 modificar una base de datos, en lugar de calcular un valor.
+
+¿Cómo decidir? Si la función tiene que CALCULAR algo que después vamos a
+usar, lleva return. Si solo tiene que HACER algo (mostrar un mensaje,
+avisar algo), puede no tenerlo.
 */
 
 function anotarEnConsola(texto) {
@@ -280,6 +383,18 @@ Introducidas en ES6, las funciones flecha ofrecen una sintaxis más concisa
 para escribir funciones anónimas. Tienen un return implícito (cuando el
 cuerpo es una sola expresión), lo que las hace ideales para callbacks y
 programación funcional.
+
+Cómo se arma una función flecha a partir de una expresión de función:
+  const multiplicar = function (a, b) { return a * b; };
+  const multiplicar = (a, b) => { return a * b; };   // sacamos "function" y agregamos =>
+  const multiplicar = (a, b) => a * b;               // una sola expresión: sin llaves ni return
+Reglas de la sintaxis corta:
+- Si el cuerpo es una sola expresión, podemos sacar las llaves y el return:
+  el resultado se devuelve solo (return implícito).
+- Si el cuerpo tiene varias líneas, hay que poner llaves y escribir el
+  return a mano.
+- Si tiene un solo parámetro, los paréntesis son opcionales: x => x * 2.
+- Si no tiene parámetros, los paréntesis son obligatorios: () => "Hola".
 */
 
 const multiplicar = (a, b) => a * b;
@@ -298,6 +413,16 @@ ejemplos es combinar:
 - return para devolver un resultado (en vez de solo hacer console.log),
   de forma que quien llama a la función pueda decidir qué hacer con ese
   valor (guardarlo, mostrarlo, seguir operando con él, etc).
+
+Buenas prácticas al crear funciones:
+- Que cada función haga UNA sola tarea y la haga bien. Si una función
+  hace demasiadas cosas, conviene dividirla en varias más chicas.
+- Validar los datos antes de usarlos: ¿qué pasa si me pasan un 0, un
+  texto vacío o algo que no es un número? Es mejor contemplarlo.
+- Un return temprano (adentro de un if) sirve para cortar la función
+  cuando los datos no son válidos, sin tener que escribir un else.
+- Varios return en una misma función están permitidos: se ejecuta el
+  primero al que se llegue y la función termina ahí.
 */
 
 // Ejemplo 2: función con parámetros y validación antes de retornar
@@ -353,6 +478,15 @@ cambiar de valor "por arte de magia" o "no existen" cuando intentás usarlas.
 1) ¿Qué es el scope?
 Es el conjunto de reglas que define dónde puede ser alcanzada una variable
 dentro del código: en qué partes del programa es "visible" y se puede usar.
+
+En JavaScript hay tres niveles principales:
+- Global: fuera de cualquier función o bloque.
+- De función (local): dentro de una función.
+- De bloque: dentro de unas llaves {} (if, for, while...), con let y const.
+Cuando usamos una variable, JavaScript la busca primero en el scope donde
+estamos; si no la encuentra, sale a buscarla al scope de "afuera", y así
+hasta llegar al global. Si no está en ningún lado, da error
+(ReferenceError: ... is not defined).
 */
 
 // 2) Scope global: el "clima" de tu código
@@ -374,11 +508,19 @@ práctica ("contaminación del scope global") porque:
   el mismo nombre sin darte cuenta.
 - Dificultad de mantenimiento: si una variable global cambia, es difícil
   rastrear qué parte del código la modificó.
+Regla práctica: declarar las variables en el scope más chico posible, es
+decir, lo más cerca de donde se usan. Las globales, solo para datos que
+de verdad tiene que conocer todo el programa (como el nombre del curso).
 */
 
 // 3) Scope local: tu "habitación privada"
 // Se crea cada vez que definís una función o un bloque {}. Las variables
 // declaradas ahí solo existen "dentro" de ese espacio.
+// Las variables locales de una función se crean cada vez que la función
+// se llama y desaparecen cuando termina. Los parámetros también son
+// variables locales: 'monto' solo existe dentro de calcularPropina.
+// Ventaja: dos funciones distintas pueden tener una variable local con el
+// mismo nombre sin pisarse entre sí.
 function calcularPropina(monto) {
   let porcentaje = 0.1; // Variable LOCAL a la función
   return monto * porcentaje;
@@ -400,6 +542,15 @@ if (true) {
 5) Acceso y aislamiento de datos
 Regla de oro: el código puede mirar "hacia afuera" (scopes superiores), pero
 no puede mirar "hacia adentro" (scopes inferiores).
+
+Imaginalo como cajas dentro de cajas: desde adentro de una caja chica se
+ve todo lo que hay en las cajas que la contienen, pero desde afuera no se
+puede ver lo que hay adentro de una caja cerrada.
+- Lexical scope (scope léxico): lo que una función puede ver depende de
+  DÓNDE está escrita en el código, no de dónde se la llama.
+- Shadowing (sombreado): si adentro declaramos una variable con el mismo
+  nombre que una de afuera, adentro "gana" la de adentro, y la de afuera
+  queda intacta.
 */
 
 // Lexical scope: las funciones anidadas acceden a las variables de su
@@ -432,6 +583,10 @@ console.log(bebida); // Imprime "agua" (la global no fue modificada)
 // Extra: var vs let dentro de un bloque
 // var tiene scope de función (o global), no de bloque: "se escapa" del if.
 // let sí respeta el scope de bloque.
+// var es la forma vieja de declarar variables (antes de 2015). Hoy se
+// recomienda usar siempre const (o let si el valor va a cambiar) y evitar
+// var justamente por este comportamiento, que genera errores difíciles
+// de encontrar.
 if (true) {
   var frutaConVar = "manzana";
   let frutaConLet = "banana";
@@ -450,6 +605,8 @@ console.log(frutaConVar); // ⚠️ Funciona (peligroso): var se escapó del blo
   de esas llaves.
 - Transparencia: las funciones internas ven las variables de sus "padres",
   pero los padres no ven las variables de sus "hijos".
+- Preferir const y let sobre var, y declarar cada variable en el scope más
+  chico que se pueda.
 */
 
 // ==========================================
@@ -463,6 +620,18 @@ opcional del mismo concepto, no teoría nueva:
 - Las funciones anónimas no tienen nombre y se suelen guardar en variables o usar como argumentos.
 - Las funciones flecha (arrow) tienen una sintaxis más compacta y no tienen su propio "this".
 - Son útiles para callbacks o funciones simples.
+
+¿Qué es un callback? Es una función que se le pasa como argumento a otra
+función, para que esta la ejecute más tarde. Como las funciones son
+valores, se pueden pasar igual que un número o un texto. Lo vamos a usar
+mucho en las próximas clases, y ahí las funciones flecha cortas son muy
+cómodas.
+
+Resumen de las 3 formas:
+- Tradicional (declarada): tiene nombre propio y tiene hoisting.
+- Anónima (expresada): no tiene nombre propio, se guarda en una variable.
+- Flecha: es una función anónima con sintaxis más corta.
+Las tres pueden recibir parámetros y devolver valores con return.
 */
 
 // Arrow function para calcular el área de un rectángulo
@@ -492,6 +661,16 @@ console.log(horasAMinutosFlecha(2));      // 120
 
 // ✅ 3.5 Actividad práctica
 // Consigna: Crear un algoritmo utilizando funciones con entrada de datos, procesamiento y salida
+/*
+Casi cualquier programa sigue este esquema de 3 pasos:
+1) Entrada: obtener los datos (acá, con prompt).
+2) Procesamiento: hacer algo con esos datos (cálculos, decisiones con if).
+3) Salida: mostrar el resultado (con console.log o alert).
+La idea es que cada paso sea una función separada. Así cada una hace una
+sola tarea, es más fácil de leer y, si algo falla, sabemos en qué parte
+buscar. Al final, una función "principal" (iniciarActividad) las llama en
+orden y va pasando el resultado de una como argumento de la siguiente.
+*/
 
 // 🟢 Parte 1 - Crear funciones que soliciten los datos de entrada
 // Una función puede devolver un solo valor con return, así que usamos una
@@ -544,6 +723,17 @@ function iniciarActividad() {
 // ==========================================
 
 // Demostración de scope en bucles (var vs let dentro de un setTimeout)
+/*
+setTimeout(funcion, milisegundos) es una función de JavaScript que espera
+el tiempo indicado y DESPUÉS ejecuta la función que le pasamos (un
+callback). Acá esperamos 100 ms: para ese momento, el for ya terminó.
+- Con var hay UNA sola variable i para todo el ciclo. Cuando los
+  setTimeout se ejecutan, i ya llegó a 3, y todos leen ese mismo valor.
+- Con let, cada vuelta del ciclo tiene su PROPIA variable j, con el valor
+  que tenía en esa vuelta (0, 1 y 2).
+Por eso estos mensajes aparecen al final de la consola, después de todo
+lo demás.
+*/
 console.log("Scope en bucles:");
 
 // Problema con var: todas las callbacks comparten la misma variable
