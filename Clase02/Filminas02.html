@@ -522,28 +522,40 @@
 
     <!-- SLIDE 3: ¿Por qué el programa debe decidir? -->
     <div class="slide-container" id="slide3">
-        <h2 class="slide-title">¿Por Qué el Programa Debe Decidir?</h2>
+        <h2 class="slide-title">Programas que Toman Decisiones</h2>
         <div class="content-area">
-            <p style="margin-bottom: 25px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
-                Hasta ahora el código se ejecutaba de arriba hacia abajo, línea por línea. Pero en el mundo real los programas no siempre siguen un camino recto: tienen que tomar decisiones.
+            <p style="margin-bottom: 10px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                Hasta ahora, nuestro código hacía siempre lo mismo: se ejecutaba de arriba hacia abajo, línea por línea.
+            </p>
+            <p style="margin-bottom: 25px; font-size: 18px;">
+                Pero muchas veces el programa tiene que <strong>elegir qué hacer según la situación</strong>. Para eso hace una pregunta (la <strong>condición</strong>) y, según la respuesta, sigue un camino u otro:
             </p>
             <div class="tiled-content">
                 <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-dice"></i></div>
+                    <h3>Sitio Web</h3>
+                    <p><strong>Pregunta:</strong> ¿Sos mayor de 18? (por ejemplo, en un casino online)</p>
+                    <p style="margin-top: 8px;"><i class="fa-solid fa-check" style="color: var(--naranja-horizonte);"></i> <strong>Sí</strong> → te deja entrar al sitio.</p>
+                    <p><i class="fa-solid fa-xmark" style="color: var(--rosa-energia);"></i> <strong>No</strong> → bloquea el acceso.</p>
+                </div>
+                <div class="tile">
                     <div class="icon-box"><i class="fa-solid fa-key"></i></div>
                     <h3>Videojuego</h3>
-                    <p>Tu personaje llega a una puerta: si tiene la llave, se abre; si no, aparece el mensaje "Cerrado".</p>
+                    <p><strong>Pregunta:</strong> ¿El personaje tiene la llave?</p>
+                    <p style="margin-top: 8px;"><i class="fa-solid fa-check" style="color: var(--naranja-horizonte);"></i> <strong>Sí</strong> → la puerta se abre.</p>
+                    <p><i class="fa-solid fa-xmark" style="color: var(--rosa-energia);"></i> <strong>No</strong> → aparece el cartel "Cerrado".</p>
                 </div>
                 <div class="tile">
                     <div class="icon-box"><i class="fa-solid fa-money-bill-wave"></i></div>
                     <h3>Cajero Automático</h3>
-                    <p>Si el saldo es suficiente, permite retirar dinero; de lo contrario, rechaza la operación.</p>
-                </div>
-                <div class="tile">
-                    <div class="icon-box"><i class="fa-solid fa-sun"></i></div>
-                    <h3>Sitio Web</h3>
-                    <p>Te saluda con un "¡Buenos días!" o un "¡Buenas noches!" dependiendo de la hora.</p>
+                    <p><strong>Pregunta:</strong> ¿Alcanza el saldo para lo que quiero sacar?</p>
+                    <p style="margin-top: 8px;"><i class="fa-solid fa-check" style="color: var(--naranja-horizonte);"></i> <strong>Sí</strong> → entrega el dinero.</p>
+                    <p><i class="fa-solid fa-xmark" style="color: var(--rosa-energia);"></i> <strong>No</strong> → rechaza la operación.</p>
                 </div>
             </div>
+            <p style="margin-top: 20px; font-size: 17px;">
+                En JavaScript, estas decisiones se escriben con <strong>condicionales</strong>: <code>if</code>, <code>else</code>, <code>else if</code> y <code>switch</code>.
+            </p>
         </div>
         <div class="slide-footer">
             <div class="brand-logo">CODER<span>HOUSE</span></div>
