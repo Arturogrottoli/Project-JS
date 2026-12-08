@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 02: Control de Flujo - Coderhouse</title>
+    <!-- Coder 4.0 Core Typography: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           CODER 4.0 DESIGN SYSTEM & VARS
+           ========================================================================== */
+        :root {
+            --blanco-lienzo: #F8F2E8;
+            --negro-coder: #171717;
+            --naranja-oscuro: #260700;
+            --naranja-horizonte: #FF632B;
+            --amarillo-solar: #FE872D;
+            --rosa-energia: #FE64A3;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #dcd6cd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: var(--font-main);
+            overflow: hidden;
+        }
+
+        /* Slide Viewer (Absolute 1280x720 No-Scale-Shift) */
+        .presentation-viewport {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: var(--blanco-lienzo);
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            color: var(--negro-coder);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 50px 70px 40px 70px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) ease-in-out, visibility var(--transition-speed) ease-in-out;
+            z-index: 1;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Abstract Brand Accents: Subtly warm gradients connecting to Coder 4.0 */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255,99,43,0.06) 0%, rgba(248,242,232,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Typography & Hierarchy */
+        h1 {
+            font-size: 54px;
+            font-weight: 800;
+            color: var(--naranja-oscuro);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+
+        .slide-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--naranja-oscuro);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 2px;
+            background-color: rgba(38, 7, 0, 0.1);
+            margin-left: 15px;
+        }
+
+        p, li {
+            font-size: 17px;
+            line-height: 1.5;
+            color: #3d3430;
+            font-weight: 400;
+        }
+
+        /* Content Area Layout Wrapper */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Grid & Column Definitions */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Coder 4.0 Split Card layouts */
+        .two-column.tiled > div {
+            background-color: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(38, 7, 0, 0.08);
+            padding: 35px;
+            height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(38, 7, 0, 0.02);
+        }
+
+        .two-column.tiled h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--naranja-horizonte);
+            margin-bottom: 12px;
+        }
+
+        /* Warm Retro Photography Frame */
+        .image-wrapper {
+            border-radius: 16px;
+            height: 340px;
+            overflow: hidden;
+            width: 100%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(38, 7, 0, 0.08);
+        }
+
+        .image-wrapper img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Custom 2D Filled Icons & Tiles */
+        .tiled-content {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .tile {
+            background-color: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(38, 7, 0, 0.08);
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: 0 4px 15px rgba(38, 7, 0, 0.02);
+        }
+
+        .tile .icon-box {
+            background-color: rgba(255, 99, 43, 0.1);
+            color: var(--naranja-horizonte);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .tile h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--naranja-oscuro);
+            margin-bottom: 8px;
+        }
+
+        .tile p {
+            font-size: 14px;
+        }
+
+        /* Bullet List styling */
+        .bullet-list ul {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+        }
+
+        .bullet-list li i {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            color: var(--naranja-horizonte);
+            font-size: 16px;
+        }
+
+        /* Footer & Brand Branding Mark */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(38, 7, 0, 0.06);
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        .slide-footer .brand-logo {
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--naranja-oscuro);
+            letter-spacing: -0.5px;
+        }
+
+        .slide-footer .brand-logo span {
+            color: var(--naranja-horizonte);
+        }
+
+        .slide-footer .slide-index {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(38, 7, 0, 0.4);
+        }
+
+        /* Slide Type Banners ("Momentos de la Clase") */
+        .moment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background-color: var(--naranja-oscuro);
+            color: var(--blanco-lienzo);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .moment-badge.live {
+            background-color: var(--naranja-horizonte);
+        }
+
+        .moment-badge.bug {
+            background-color: var(--rosa-energia);
+        }
+
+        .moment-badge.tip {
+            background-color: var(--amarillo-solar);
+            color: var(--naranja-oscuro);
+        }
+
+        /* Slido Interactive layout */
+        .slido-box {
+            background-color: #ffffff;
+            border: 2px dashed var(--naranja-horizonte);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 99, 43, 0.05);
+        }
+
+        .slido-box h3 {
+            font-size: 26px;
+            color: var(--naranja-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .slido-code {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--naranja-horizonte);
+            margin: 15px 0;
+            letter-spacing: -1px;
+        }
+
+        /* Transition slide */
+        .transition-layout {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .transition-layout h2 {
+            font-size: 60px;
+            font-weight: 800;
+            color: var(--naranja-oscuro);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+
+        .transition-layout hr {
+            width: 80px;
+            height: 5px;
+            background-color: var(--naranja-horizonte);
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        /* Clean retro table */
+        .table-layout {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(38, 7, 0, 0.08);
+            box-shadow: 0 4px 15px rgba(38, 7, 0, 0.02);
+            width: 100%;
+        }
+
+        .table-layout table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-layout th, .table-layout td {
+            padding: 12px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(38, 7, 0, 0.06);
+            font-size: 14px;
+        }
+
+        .table-layout th {
+            background-color: rgba(38, 7, 0, 0.03);
+            color: var(--naranja-oscuro);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .table-layout tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Break Slide Design */
+        .break-slide {
+            background-color: var(--naranja-oscuro);
+            color: var(--blanco-lienzo);
+        }
+
+        .break-slide::before {
+            display: none;
+        }
+
+        .break-slide h2 {
+            font-size: 54px;
+            font-weight: 800;
+            color: var(--blanco-lienzo);
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+        }
+
+        .break-slide p {
+            color: rgba(248, 242, 232, 0.75);
+            font-size: 22px;
+        }
+
+        .break-logo {
+            font-size: 80px;
+            color: var(--naranja-horizonte);
+            margin-bottom: 30px;
+        }
+
+        /* Q&A / Legal section */
+        .legal-notice {
+            font-size: 10px;
+            line-height: 1.4;
+            color: rgba(38, 7, 0, 0.4);
+            text-align: justify;
+            margin-top: 20px;
+        }
+
+        /* Presentation controls toolbar */
+        .controls-toolbar {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background-color: var(--naranja-oscuro);
+            color: var(--blanco-lienzo);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .control-btn:hover {
+            background-color: var(--naranja-horizonte);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(38, 7, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dot.active {
+            background-color: var(--naranja-horizonte);
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* Code Block Container */
+        .code-block {
+            background-color: #ffffff;
+            border-left: 4px solid var(--naranja-horizonte);
+            padding: 15px 20px;
+            font-family: monospace;
+            font-size: 13px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-viewport">
+
+    <!-- SLIDE 1: Portada General -->
+    <div class="slide-container active" id="slide1">
+        <div></div>
+        <div class="transition-layout" style="margin-bottom: 30px;">
+            <span class="moment-badge">CODER 4.0 • BIENVENIDA</span>
+            <h1 style="font-size: 60px;">Control de Flujo en JavaScript</h1>
+            <p style="font-size: 20px; color: var(--naranja-horizonte); font-weight: 600; margin-top: 10px;">
+                Clase 02: Condicionales | Operadores Lógicos | Bucles for, while y do...while
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">01 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: División Módulo 01 -->
+    <div class="slide-container" id="slide2">
+        <div></div>
+        <div class="transition-layout">
+            <hr>
+            <span class="moment-badge">Módulo 01</span>
+            <h2>Decisiones con Condicionales: if, else if, else y switch</h2>
+            <p style="font-size: 20px;">Aprenderás a crear bifurcaciones en tu código para que el programa elija qué camino seguir.</p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">02 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: ¿Por qué el programa debe decidir? -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">¿Por Qué el Programa Debe Decidir?</h2>
+        <div class="content-area">
+            <p style="margin-bottom: 25px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                Hasta ahora el código se ejecutaba de arriba hacia abajo, línea por línea. Pero en el mundo real los programas no siempre siguen un camino recto: tienen que tomar decisiones.
+            </p>
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-key"></i></div>
+                    <h3>Videojuego</h3>
+                    <p>Tu personaje llega a una puerta: si tiene la llave, se abre; si no, aparece el mensaje "Cerrado".</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <h3>Cajero Automático</h3>
+                    <p>Si el saldo es suficiente, permite retirar dinero; de lo contrario, rechaza la operación.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-sun"></i></div>
+                    <h3>Sitio Web</h3>
+                    <p>Te saluda con un "¡Buenos días!" o un "¡Buenas noches!" dependiendo de la hora.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">03 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: El condicional if -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">La Base de Todo: El Condicional if</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Sintaxis Core</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Es la estructura de control más básica: si una condición es verdadera, entonces ejecuta un bloque de código.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-magnifying-glass"></i> <strong>Evalúa:</strong> JavaScript revisa lo que está dentro de los paréntesis.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Si es true:</strong> se ejecuta el código dentro de las llaves <code>{ ... }</code>.</li>
+                            <li><i class="fa-solid fa-circle-xmark"></i> <strong>Si es false:</strong> el bloque se saltea y el mensaje nunca aparece en la consola.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">// Estructura básica</span>
+if (condicion) {
+  <span style="color: #6a737d;">// Solo se ejecuta si la condición es true</span>
+}
+
+<span style="color: #6a737d;">// Ejemplo: panel de un comercio</span>
+let persona = <span style="color: #032f62;">"empleado"</span>
+
+if (persona == <span style="color: #032f62;">"empleado"</span>) {
+  console.log(<span style="color: #032f62;">"Bienvenido al panel de administrador"</span>)
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">04 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: El camino alternativo: else -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">El Camino Alternativo: else</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">De lo Contrario</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        No solo queremos saber qué hacer si algo es cierto, sino también qué hacer cuando es falso.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-user-check"></i> <strong>El porqué del else:</strong> sin él, si la contraseña fuera incorrecta, el usuario no recibiría ninguna respuesta y pensaría que el botón no funciona.</li>
+                            <li><i class="fa-solid fa-shield-halved"></i> <strong>Casos negativos:</strong> nos permite manejarlos y mejorar la experiencia del usuario.</li>
+                            <li><i class="fa-solid fa-toggle-off"></i> Su uso es opcional, pero recomendado.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+<span style="color: #6a737d;">// Validación de acceso</span>
+const passwordCorrecta = <span style="color: #032f62;">"codear123"</span>
+const passwordIngresada = <span style="color: #032f62;">"123456"</span>
+
+if (passwordIngresada === passwordCorrecta) {
+  console.log(<span style="color: #032f62;">"Acceso concedido. Iniciando sesión..."</span>)
+} else {
+  console.log(<span style="color: #032f62;">"Contraseña incorrecta. Inténtalo de nuevo."</span>)
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">05 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Decisiones múltiples con else if -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Decisiones Múltiples: else if</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Reglas de Oro</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        ¿Y si hay más de dos caminos? Como un semáforo con Verde, Amarillo y Rojo: para eso usamos <code>else if</code>.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-down-short-wide"></i> <strong>Orden secuencial:</strong> se revisa de arriba hacia abajo; en cuanto una condición es verdadera, ejecuta ese bloque e ignora el resto.</li>
+                            <li><i class="fa-solid fa-1"></i> <strong>Exclusividad:</strong> solo se ejecuta un bloque, aunque más de una condición pueda ser verdadera.</li>
+                            <li><i class="fa-solid fa-life-ring"></i> <strong>El final:</strong> el <code>else</code> actúa como "red de seguridad" para todo lo que no se atrapó antes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">// El clima según la temperatura</span>
+let temperatura = 22
+
+if (temperatura &gt; 30) {
+  console.log(<span style="color: #032f62;">"Hace mucho calor, busca sombra."</span>)
+} else if (temperatura &gt;= 15) {
+  console.log(<span style="color: #032f62;">"El clima está agradable."</span>)
+} else {
+  console.log(<span style="color: #032f62;">"Hace mucho frío, quédate en casa."</span>)
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">06 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: switch -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Estructura switch: Valores Exactos</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge tip"><i class="fa-solid fa-list-check"></i> Alternativa Elegante</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Cuando comparamos una sola variable contra muchos valores posibles, muchos <code>else if</code> vuelven el código difícil de leer.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-bullseye"></i> <strong>¿Cuándo usarlo?</strong> Cuando tienes una variable y quieres ejecutar distintas acciones según su valor exacto.</li>
+                            <li><i class="fa-solid fa-calendar-days"></i> <strong>Casos típicos:</strong> días de la semana, opciones de un menú, estados de un pedido.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+<span style="color: #6a737d;">// Menú de una cafetería</span>
+let pedido = <span style="color: #032f62;">"Capuchino"</span>
+
+switch (pedido) {
+  case <span style="color: #032f62;">"Espresso"</span>:
+    console.log(<span style="color: #032f62;">"$2.00. Marchando un café fuerte."</span>)
+    break
+  case <span style="color: #032f62;">"Capuchino"</span>:
+    console.log(<span style="color: #032f62;">"$3.50. Preparando espuma de leche."</span>)
+    break
+  case <span style="color: #032f62;">"Latte"</span>:
+    console.log(<span style="color: #032f62;">"$3.00. Mezclando café y leche."</span>)
+    break
+  default:
+    console.log(<span style="color: #032f62;">"No tenemos ese producto en el menú."</span>)
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">07 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: Componentes del switch -->
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">Componentes Clave del switch</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-tags"></i></div>
+                    <h3>case</h3>
+                    <p>Cada uno de los valores posibles que queremos comparar con la variable del switch.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-hand"></i></div>
+                    <h3>break</h3>
+                    <p>Le dice a JavaScript: "Ya encontraste lo que buscabas, sal del switch". Si lo olvidas, sigue ejecutando todos los casos siguientes.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-life-ring"></i></div>
+                    <h3>default</h3>
+                    <p>Es el equivalente al <code>else</code>: se ejecuta si ninguno de los casos anteriores coincidió.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">08 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Errores comunes (#FindTheBug) -->
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">Errores Comunes en Condicionales</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge bug"><i class="fa-solid fa-bug"></i> #FindTheBug</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Con una nota de 9, ¿por qué nunca aparece "Excelente"?
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-equals"></i> <strong>= vs ==:</strong> <code>if (edad = 18)</code> está MAL, asigna el valor. <code>if (edad == 18)</code> está BIEN, pregunta si es igual.</li>
+                            <li><i class="fa-solid fa-person-falling"></i> <strong>Olvidar el break:</strong> provoca el "fall-through": se ejecutan también los casos siguientes.</li>
+                            <li><i class="fa-solid fa-arrow-down-wide-short"></i> <strong>Orden del else if:</strong> ve siempre de lo más específico a lo más general.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--rosa-energia);">
+<span style="color: #6a737d;">// ERROR DE LÓGICA</span>
+let nota = 9
+
+if (nota &gt; 5) {
+  console.log(<span style="color: #032f62;">"Aprobado"</span>)
+} else if (nota &gt; 8) {
+  console.log(<span style="color: #032f62;">"Excelente"</span>)
+}
+<span style="color: #6f42c1;">// "Excelente" NUNCA se ejecuta:
+// 9 ya entró en nota &gt; 5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">09 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: Recapitulativa Módulo 01 -->
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">Módulo 01: Recapitulativa</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-code-branch"></i></div>
+                    <h3>if / else</h3>
+                    <p>Crean bifurcaciones: un bloque se ejecuta si la condición es verdadera y otro si es falsa.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-signs-post"></i></div>
+                    <h3>else if</h3>
+                    <p>Permite más de dos caminos. Se evalúa en orden y solo se ejecuta el primer bloque verdadero.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>switch</h3>
+                    <p>Compara una sola variable contra valores exactos, usando case, break y default.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">10 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: División Módulo 02 -->
+    <div class="slide-container" id="slide11">
+        <div></div>
+        <div class="transition-layout">
+            <hr>
+            <span class="moment-badge">Módulo 02</span>
+            <h2>Comparaciones y Condiciones Compuestas</h2>
+            <p style="font-size: 20px;">¿Qué pasa cuando una decisión depende de varios factores a la vez? Aprende a hacer las preguntas correctas y a combinarlas.</p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">11 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: Operadores de comparación (Table) -->
+    <div class="slide-container" id="slide12">
+        <h2 class="slide-title">Operadores de Comparación</h2>
+        <div class="content-area">
+            <p style="margin-bottom: 20px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                Comparan dos valores y devuelven un booleano (<code>true</code> o <code>false</code>). Son como "preguntas" que le hacemos al código.
+            </p>
+            <div class="table-layout">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operador</th>
+                            <th>Nombre</th>
+                            <th>La pregunta que hace</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><code>===</code></strong></td>
+                            <td>Igualdad estricta</td>
+                            <td>¿Son el valor y el tipo idénticos?</td>
+                            <td><code>5 === 5</code> → true &nbsp;|&nbsp; <code>5 === "5"</code> → false</td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>!==</code></strong></td>
+                            <td>Desigualdad estricta</td>
+                            <td>¿Son diferentes en valor o en tipo?</td>
+                            <td><code>5 !== "5"</code> → true</td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>&gt;</code> &nbsp; <code>&lt;</code></strong></td>
+                            <td>Mayor / menor que</td>
+                            <td>Comparaciones numéricas básicas.</td>
+                            <td><code>10 &gt; 3</code> → true</td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>&gt;=</code> &nbsp; <code>&lt;=</code></strong></td>
+                            <td>Mayor / menor o igual</td>
+                            <td>Incluyen el valor límite en la comparación.</td>
+                            <td><code>18 &gt;= 18</code> → true</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">12 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: Operadores lógicos -->
+    <div class="slide-container" id="slide13">
+        <h2 class="slide-title">Operadores Lógicos: Combinando Respuestas</h2>
+        <div class="content-area">
+            <p style="margin-bottom: 25px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                A veces una sola comparación no basta: para entrar a una app necesitas un usuario correcto, una contraseña válida y no tener la cuenta bloqueada.
+            </p>
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-code-merge"></i></div>
+                    <h3>OR ( || )</h3>
+                    <p><strong>"Al menos uno debe servir".</strong> Es true si al menos una condición es verdadera.</p>
+                    <p style="margin-top: 10px;"><code>pagaConEfectivo || pagaConTarjeta</code></p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-link"></i></div>
+                    <h3>AND ( &amp;&amp; )</h3>
+                    <p><strong>"Todo debe ser verdad".</strong> Es true solo si todas las condiciones se cumplen.</p>
+                    <p style="margin-top: 10px;"><code>edad &gt;= 18 &amp;&amp; tieneEntrada</code></p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-rotate"></i></div>
+                    <h3>NOT ( ! )</h3>
+                    <p><strong>"El gran inversor".</strong> Si algo es true lo vuelve false, y viceversa.</p>
+                    <p style="margin-top: 10px;"><code>!estaAusente</code></p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">13 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: Cortocircuito y mayúsculas -->
+    <div class="slide-container" id="slide14">
+        <h2 class="slide-title">Cortocircuito y Comparación de Textos</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge tip"><i class="fa-solid fa-bolt"></i> JavaScript es Eficiente</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        En cuanto JavaScript ya conoce el resultado final de una condición compuesta, deja de evaluar el resto.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-link-slash"></i> <strong>Con &amp;&amp;:</strong> si encuentra un <code>false</code> al principio, deja de leer: el resultado ya es false.</li>
+                            <li><i class="fa-solid fa-code-merge"></i> <strong>Con ||:</strong> si el primero es <code>true</code>, ya no evalúa los demás.</li>
+                            <li><i class="fa-solid fa-font"></i> <strong>Error común:</strong> las comparaciones de texto distinguen mayúsculas de minúsculas.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">// Cortocircuito con &amp;&amp;</span>
+let usuarioLogueado = false
+let tieneSuscripcion = true
+
+if (usuarioLogueado &amp;&amp; tieneSuscripcion) {
+  console.log(<span style="color: #032f62;">"Mostrando contenido premium"</span>)
+}
+<span style="color: #6a737d;">// usuarioLogueado es false: tieneSuscripcion
+// ni siquiera se llega a evaluar</span>
+
+<span style="color: #6a737d;">// Mayúsculas y minúsculas</span>
+console.log(<span style="color: #032f62;">"Admin"</span> === <span style="color: #032f62;">"admin"</span>) <span style="color: #6f42c1;">// false</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">14 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: Ejemplo en vivo (Mundial 2022) -->
+    <div class="slide-container" id="slide15">
+        <h2 class="slide-title">En Vivo: Condiciones Compuestas</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge live"><i class="fa-solid fa-laptop-code"></i> Live Coding</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Combinamos comparaciones y operadores lógicos con datos del Mundial 2022.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-futbol"></i> <strong>Comparación:</strong> ¿Messi hizo más goles que el máximo goleador?</li>
+                            <li><i class="fa-solid fa-trophy"></i> <strong>AND:</strong> ¿Argentina campeona Y Messi Balón de Oro?</li>
+                            <li><i class="fa-solid fa-circle-question"></i> <strong>Desafío:</strong> cambien los valores de las variables y predigan qué se imprime antes de ejecutar.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+let golesMessi = 7
+let maximoGoleador = 8
+let argentinaCampeona = true
+let messiBalonDeOro = true
+
+if (golesMessi &gt;= maximoGoleador) {
+  console.log(<span style="color: #032f62;">"Messi es el máximo goleador"</span>)
+} else {
+  console.log(<span style="color: #032f62;">"Messi no es el máximo goleador"</span>)
+}
+
+if (argentinaCampeona &amp;&amp; messiBalonDeOro) {
+  console.log(<span style="color: #032f62;">"¡Campeones y Balón de Oro!"</span>)
+} else {
+  console.log(<span style="color: #032f62;">"Falta alguno de los dos títulos"</span>)
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">15 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: Recapitulativa Módulo 02 -->
+    <div class="slide-container" id="slide16">
+        <h2 class="slide-title">Módulo 02: Recapitulativa</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>Comparación</h3>
+                    <p>===, !==, &gt;, &lt;, &gt;= y &lt;= comparan dos valores y devuelven true o false.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h3>Operadores Lógicos</h3>
+                    <p>OR, AND y NOT combinan o invierten condiciones para crear reglas más completas.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Cortocircuito</h3>
+                    <p>JavaScript deja de evaluar en cuanto conoce el resultado final de la condición.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">16 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17: Break de Coder ("Recreo") -->
+    <div class="slide-container break-slide" id="slide17">
+        <div class="content-area" style="align-items: center; justify-content: center; text-align: center;">
+            <div class="break-logo"><i class="fa-solid fa-mug-hot"></i></div>
+            <h2>Break del Coder</h2>
+            <p>Andá por un cafecito o mate, ¡y en 10 minutos volvemos!</p>
+        </div>
+        <div class="slide-footer" style="border-top: 1px solid rgba(248, 242, 232, 0.2);">
+            <div class="brand-logo" style="color: var(--blanco-lienzo);">CODER<span style="color: var(--naranja-horizonte);">HOUSE</span></div>
+            <div class="slide-index" style="color: rgba(248, 242, 232, 0.4);">17 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18: División Módulo 03 -->
+    <div class="slide-container" id="slide18">
+        <div></div>
+        <div class="transition-layout">
+            <hr>
+            <span class="moment-badge">Módulo 03</span>
+            <h2>Repetición con for, while y do...while</h2>
+            <p style="font-size: 20px;">Descubre los bucles: la base de la automatización para repetir un bloque de código tantas veces como sea necesario.</p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">18 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 19: El bucle for -->
+    <div class="slide-container" id="slide19">
+        <h2 class="slide-title">El Bucle for: El Contador Preciso</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Sintaxis Core</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Se utiliza cuando sabes de antemano cuántas veces quieres que se ejecute el código.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-play"></i> <strong>Inicialización:</strong> se crea la variable contadora (generalmente <code>let i</code>).</li>
+                            <li><i class="fa-solid fa-question"></i> <strong>Condición:</strong> el bucle sigue mientras esto sea verdad.</li>
+                            <li><i class="fa-solid fa-plus"></i> <strong>Incremento:</strong> qué pasa al final de cada vuelta (ej: sumar 1 a <code>i</code>).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">//   inicialización; condición; incremento</span>
+for (let i = 0; i &lt; 5; i++) {
+  console.log(<span style="color: #032f62;">"Vuelta número "</span> + i)
+}
+
+<span style="color: #6a737d;">// Vuelta número 0
+// Vuelta número 1
+// Vuelta número 2
+// Vuelta número 3
+// Vuelta número 4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">19 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 20: El bucle while -->
+    <div class="slide-container" id="slide20">
+        <h2 class="slide-title">El Bucle while: El Vigilante</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Analogía</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        "Mientras (while) la batería sea mayor a 0, sigue encendido".
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-eye"></i> <strong>¿Cuándo usarlo?</strong> Cuando no sabes cuántas vueltas dará: depende de una condición que puede cambiar en cualquier momento.</li>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> <strong>¡Cuidado!</strong> Si la condición nunca se vuelve falsa, crearás un bucle infinito y el programa se trabará.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+let login = false
+
+while (login === false) {
+  let password = prompt(<span style="color: #032f62;">"Ingrese la contraseña"</span>)
+
+  if (password === <span style="color: #032f62;">"123456"</span>) {
+    console.log(<span style="color: #032f62;">"Contraseña correcta, ingresando..."</span>)
+    login = true <span style="color: #6a737d;">// cambia la condición: el bucle termina</span>
+  } else {
+    console.log(<span style="color: #032f62;">"Contraseña incorrecta, reintentar"</span>)
+  }
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">20 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 21: Bucle infinito (#FindTheBug) -->
+    <div class="slide-container" id="slide21">
+        <h2 class="slide-title">El Terror de los Principiantes: Bucle Infinito</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge bug"><i class="fa-solid fa-bug"></i> #FindTheBug</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Ninguno de estos dos bucles termina nunca. ¿Por qué?
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-infinity"></i> <strong>Primer caso:</strong> <code>i</code> vale 1, 2, 3... y siempre será mayor a 0.</li>
+                            <li><i class="fa-solid fa-equals"></i> <strong>Segundo caso:</strong> <code>login == true</code> compara, no asigna: <code>login</code> sigue siendo false para siempre.</li>
+                            <li><i class="fa-solid fa-wrench"></i> <strong>Regla:</strong> asegúrate siempre de modificar la variable de control dentro del bucle.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--rosa-energia);">
+<span style="color: #6a737d;">// Caso 1</span>
+for (let i = 1; i &gt; 0; i++) {
+  console.log(i)
+}
+
+<span style="color: #6a737d;">// Caso 2</span>
+let login = false
+while (login === false) {
+  let password = prompt(<span style="color: #032f62;">"Contraseña:"</span>)
+  if (password === <span style="color: #032f62;">"123456"</span>) {
+    login == true
+  }
+}
+<span style="color: #6f42c1;">// El navegador se cuelga 😵</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">21 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 22: do...while -->
+    <div class="slide-container" id="slide22">
+        <h2 class="slide-title">do...while: Ejecuta Primero, Pregunta Después</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge tip"><i class="fa-solid fa-repeat"></i> Al Menos Una Vez</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Es casi igual al while, con una diferencia clave: el bloque se ejecuta al menos una vez, sin importar la condición.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-down"></i> <strong>La condición va al final:</strong> primero ejecuta el <code>do</code>, después pregunta.</li>
+                            <li><i class="fa-solid fa-keyboard"></i> <strong>Uso ideal:</strong> pedir un dato con <code>prompt</code> y repetir hasta que sea válido (el primer intento siempre ocurre).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+let password
+
+do {
+  <span style="color: #6a737d;">// Se ejecuta al menos una vez,
+  // aunque password esté vacío</span>
+  password = prompt(<span style="color: #032f62;">"Ingresá la contraseña:"</span>)
+  console.log(<span style="color: #032f62;">"Validando..."</span>)
+} while (password !== <span style="color: #032f62;">"123"</span>)
+
+console.log(<span style="color: #032f62;">"¡Contraseña correcta!"</span>)
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">22 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 23: ¿Cuál bucle uso? (Table) -->
+    <div class="slide-container" id="slide23">
+        <h2 class="slide-title">¿Qué Bucle Elijo?</h2>
+        <div class="content-area">
+            <div class="table-layout">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bucle</th>
+                            <th>¿Cuándo usarlo?</th>
+                            <th>¿Cuándo revisa la condición?</th>
+                            <th>Ejemplo típico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>for</strong></td>
+                            <td>Sabes exactamente cuántas veces vas a repetir algo.</td>
+                            <td>Antes de cada vuelta.</td>
+                            <td>Mostrar los números del 1 al 10.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>while</strong></td>
+                            <td>No sabes cuántas vueltas dará: depende de una condición externa.</td>
+                            <td>Antes de cada vuelta (puede no ejecutarse nunca).</td>
+                            <td>Repetir hasta que el usuario escriba "ESC".</td>
+                        </tr>
+                        <tr>
+                            <td><strong>do...while</strong></td>
+                            <td>Necesitas que el bloque se ejecute al menos una vez.</td>
+                            <td>Después de cada vuelta.</td>
+                            <td>Pedir un dato y repetir hasta que sea válido.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">23 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 24: Pre-Entrega 2 -->
+    <div class="slide-container" id="slide24">
+        <h2 class="slide-title">Pre-Entrega 2</h2>
+        <div class="content-area">
+            <div class="slido-box">
+                <span class="moment-badge live"><i class="fa-solid fa-laptop-code"></i> Actividad Integradora</span>
+                <h3>Lógica de Programación y Control de Flujo</h3>
+                <p>Desarrolla un Algoritmo de Interacción Lógica para tu simulador: procesa entradas del usuario, evalúalas con condiciones y repite procesos hasta cumplir un stop.</p>
+                <div class="slido-code" style="font-size: 18px; font-weight: 700; text-align: left; letter-spacing: normal;">
+                    ✓ Repo con index.html + main.js vinculados con <code>defer</code><br>
+                    ✓ Al menos un bucle (for, while o do...while) con un condicional adentro<br>
+                    ✓ Variables con <code>const</code> y <code>let</code> + condicionales if/else (o switch)<br>
+                    ✓ Interacción con <code>prompt</code> y salida por <code>console.log</code> o <code>alert</code><br>
+                    ✓ Todo dentro de un contexto de "simulador" con sentido
+                </div>
+                <p style="font-weight: 600; color: var(--naranja-oscuro);">Entregable: link del repositorio de GitHub en modo público.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">24 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 25: Consolidación de Conceptos (Table) -->
+    <div class="slide-container" id="slide25">
+        <h2 class="slide-title">Consolidación de Conceptos</h2>
+        <div class="content-area">
+            <div class="table-layout">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Módulo</th>
+                            <th>Tema Principal</th>
+                            <th>Herramienta o Técnica Clave</th>
+                            <th>Meta Pedagógica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Módulo 1</strong></td>
+                            <td>Decisiones con Condicionales</td>
+                            <td>if, else, else if &amp; switch</td>
+                            <td>Crear bifurcaciones para que el programa elija qué camino seguir.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 2</strong></td>
+                            <td>Comparaciones y Condiciones Compuestas</td>
+                            <td>===, !==, &gt;, &lt; &amp; operadores lógicos (||, &amp;&amp;, !)</td>
+                            <td>Combinar varias condiciones para crear reglas de negocio reales.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 3</strong></td>
+                            <td>Repetición con Bucles</td>
+                            <td>for, while &amp; do...while</td>
+                            <td>Automatizar tareas repetitivas y evitar bucles infinitos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Evaluación</strong></td>
+                            <td>Pre-Entrega 2: Control de flujo</td>
+                            <td>Repositorio de GitHub público</td>
+                            <td>Integrar un bucle con condicionales dentro de un simulador con sentido.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">25 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 26: ¿Dudas? ¿Consultas? -->
+    <div class="slide-container" id="slide26">
+        <div class="content-area" style="align-items: center; justify-content: center; text-align: center;">
+            <div style="display: flex; gap: 25px; align-items: flex-end; justify-content: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-circle-question" style="font-size: 50px; color: var(--amarillo-solar);"></i>
+                <i class="fa-solid fa-circle-question" style="font-size: 90px; color: var(--naranja-horizonte);"></i>
+                <i class="fa-solid fa-circle-question" style="font-size: 60px; color: var(--rosa-energia);"></i>
+            </div>
+            <h1 style="font-size: 64px;">¿Dudas? ¿Consultas?</h1>
+            <p style="font-size: 22px; color: var(--naranja-horizonte); font-weight: 600; margin-top: 10px;">
+                Este es el momento de preguntar todo lo que necesites
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">26 / 27</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 27: Q&A / Legal Disclaimer -->
+    <div class="slide-container" id="slide27" style="background-color: var(--blanco-lienzo);">
+        <div class="content-area" style="justify-content: center;">
+            <h1 style="color: var(--naranja-oscuro); font-size: 60px; font-weight: 800; letter-spacing: -2px;">¡Muchas gracias!</h1>
+            <p style="font-size: 20px; color: var(--naranja-horizonte); font-weight: 600; margin-top: 5px;">Clase 02: Control de Flujo en JavaScript</p>
+
+            <p class="legal-notice">
+                La información contenida en este documento es altamente sensible y de carácter educativo para los participantes inscriptos en Coderhouse. Queda estrictamente prohibida la reproducción, duplicación o revelación total o parcial del contenido pedagógico sin previa autorización escrita de Coderhouse. Copyright © 2026 Coderhouse. Todos los derechos reservados.
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">27 / 27</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Presentation navigation controls toolbar -->
+<div class="controls-toolbar">
+    <button class="control-btn" id="prev-slide"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+    <div class="slide-dots" id="slide-dots"></div>
+    <button class="control-btn" id="next-slide">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+
+<script>
+    // Slider Presentation Logic
+    const slides = document.querySelectorAll('.slide-container');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    const dotsContainer = document.getElementById('slide-dots');
+
+    let currentSlideIndex = 0;
+
+    // Create Navigation Indicators Dynamically
+    slides.forEach((slide, idx) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (idx === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+            goToSlide(idx);
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateControls() {
+        dots.forEach((dot, idx) => {
+            if (idx === currentSlideIndex) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function goToSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+
+        slides[currentSlideIndex].classList.remove('active');
+        currentSlideIndex = index;
+        slides[currentSlideIndex].classList.add('active');
+
+        updateControls();
+    }
+
+    // Keyboard Navigation Handlers
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            goToSlide(currentSlideIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+            goToSlide(currentSlideIndex - 1);
+        }
+    });
+
+    // Button Click Event Listeners
+    prevBtn.addEventListener('click', () => {
+        goToSlide(currentSlideIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        goToSlide(currentSlideIndex + 1);
+    });
+</script>
+
+</body>
+</html>
