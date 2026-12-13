@@ -1,5 +1,5 @@
 // ==========================================
-// REPASO CLASE 2: if / else if / else y bucle for
+// REPASO CLASE 2: condicionales (if, switch) y bucles (for, while, do...while)
 // ==========================================
 
 /*
@@ -47,51 +47,7 @@ if (edad < 13) {
   console.log("Sos un adulto");
 }
 
-// Repaso 2: bucle for
-/*
-El for repite un bloque de código una cantidad de veces que conocemos de
-antemano. Entre los paréntesis tiene 3 partes separadas por punto y coma:
-  for (inicio; condición; actualización) { ... }
-1) Inicio (let i = 1): se ejecuta UNA sola vez, al principio. Crea la
-   variable contadora.
-2) Condición (i <= 10): se revisa ANTES de cada vuelta. Si es true, se
-   ejecuta el bloque; si es false, el ciclo termina.
-3) Actualización (i++): se ejecuta al FINAL de cada vuelta. i++ es lo
-   mismo que i = i + 1.
-Cada repetición del bloque se llama "iteración".
-*/
-// Ejemplo: la tabla del 5. La variable i arranca en 1, se repite mientras
-// sea menor o igual a 10, y en cada vuelta aumenta en 1 (i++).
-console.log("Tabla del 5:");
-
-for (let i = 1; i <= 10; i++) {
-  console.log(`5 x ${i} = ${5 * i}`);
-}
-
-// Repaso 3: bucle while
-/*
-El while repite un bloque MIENTRAS la condición sea verdadera. Solo tiene
-la condición entre paréntesis: el inicio va antes del ciclo y la
-actualización va adentro del bloque.
-- ¿Cuándo usar while en vez de for? Cuando no sabemos de antemano cuántas
-  vueltas va a dar (por ejemplo: "seguir pidiendo un dato hasta que sea
-  válido").
-- ¡Cuidado con el ciclo infinito! Si nunca actualizamos la variable de la
-  condición (acá, contador--), la condición siempre es true y el programa
-  se queda trabado repitiendo para siempre.
-- Si la condición es false desde el principio, el bloque no se ejecuta
-  ni una vez.
-*/
-console.log("Cuenta regresiva:");
-let contador = 3;
-
-while (contador > 0) {
-  console.log(contador);
-  contador--;
-}
-console.log("¡Despegue!");
-
-// Repaso 4: switch
+// Repaso 2: switch
 /*
 El switch compara UN valor contra distintos casos posibles. Es una
 alternativa más prolija que un if/else if largo cuando comparamos siempre
@@ -137,6 +93,96 @@ switch (diaSemana) {
 }
 // Probá cambiar diaSemana por "domingo", "lunes" o "Sábado" (con mayúscula)
 // y fijate qué se imprime en cada caso.
+
+
+// Repaso 3: bucle for
+/*
+El for repite un bloque de código una cantidad de veces que conocemos de
+antemano. Entre los paréntesis tiene 3 partes separadas por punto y coma:
+  for (inicio; condición; actualización) { ... }
+1) Inicio (let i = 1): se ejecuta UNA sola vez, al principio. Crea la
+   variable contadora.
+2) Condición (i <= 10): se revisa ANTES de cada vuelta. Si es true, se
+   ejecuta el bloque; si es false, el ciclo termina.
+3) Actualización (i++): se ejecuta al FINAL de cada vuelta. i++ es lo
+   mismo que i = i + 1.
+Cada repetición del bloque se llama "iteración".
+*/
+// Ejemplo: la tabla del 5. La variable i arranca en 1, se repite mientras
+// sea menor o igual a 10, y en cada vuelta aumenta en 1 (i++).
+console.log("Tabla del 5:");
+
+for (let i = 1; i <= 10; i++) {
+  console.log(`5 x ${i} = ${5 * i}`);
+}
+
+// Repaso 4: bucle while
+/*
+El while repite un bloque MIENTRAS la condición sea verdadera. Solo tiene
+la condición entre paréntesis: el inicio va antes del ciclo y la
+actualización va adentro del bloque.
+- ¿Cuándo usar while en vez de for? Cuando no sabemos de antemano cuántas
+  vueltas va a dar (por ejemplo: "seguir pidiendo un dato hasta que sea
+  válido").
+- ¡Cuidado con el ciclo infinito! Si nunca actualizamos la variable de la
+  condición (acá, contador--), la condición siempre es true y el programa
+  se queda trabado repitiendo para siempre.
+- Si la condición es false desde el principio, el bloque no se ejecuta
+  ni una vez.
+*/
+console.log("Cuenta regresiva:");
+let contador = 3;
+
+while (contador > 0) {
+  console.log(contador);
+  contador--;
+}
+console.log("¡Despegue!");
+
+// Repaso 5: bucle do...while
+/*
+El do...while es "primo" del while, con una diferencia clave: PRIMERO
+ejecuta el bloque y DESPUÉS revisa la condición.
+  do {
+    // instrucciones
+  } while (condición);
+- Por eso el bloque se ejecuta SIEMPRE al menos una vez, aunque la
+  condición sea false desde el principio (el while, en ese caso, no
+  ejecutaría nada).
+- Es ideal cuando primero hay que HACER algo para después poder
+  preguntar: por ejemplo, pedir un dato con prompt y repetir mientras
+  sea inválido.
+- Ojo: después del while (condición) va punto y coma.
+*/
+// Ejemplo: una alcancía. Cada semana guardamos $2000 hasta juntar $10000.
+// Primero guardamos (hacemos) y recién después revisamos si ya llegamos.
+let ahorro = 0;
+let semana = 0;
+
+do {
+  semana++;
+  ahorro = ahorro + 2000;
+  console.log(`Semana ${semana}: llevo $${ahorro}`);
+} while (ahorro < 10000);
+console.log(`¡Llegué a $${ahorro} en ${semana} semanas! 🐷`);
+
+// Uso típico con prompt: pedir un dato hasta que sea válido
+// (descomentá para probar)
+// let clave;
+// do {
+//   clave = prompt("Ingresá la clave (pista: es 1234):");
+// } while (clave !== "1234");
+// console.log("¡Clave correcta!");
+
+// Comparación: con la condición false desde el arranque...
+let intentos = 10;
+while (intentos < 3) {
+  console.log("while: esto NO se imprime");
+}
+do {
+  console.log("do...while: esto se imprime UNA vez igual");
+} while (intentos < 3);
+
 
 // ==========================================
 // INTRODUCCIÓN A FUNCIONES
