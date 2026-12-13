@@ -1,1086 +1,730 @@
-// ======================
-// 📚 GUÍA DIDÁCTICA PARA LA CLASE
-// ======================
-// 
-// 🎯 OBJETIVOS DE LA CLASE:
-// 1. Comprender qué son los arrays y cómo funcionan
-// 2. Aprender a manipular arrays con bucles tradicionales
-// 3. Entender los objetos literales y su estructura
-// 4. Practicar con arrays de objetos
-// 5. Resolver problemas reales combinando ambos conceptos
+// ==========================================================
+// CLASE 04 - ARRAYS
+// ==========================================================
+// El script sigue el mismo orden que las filminas (Filminas04.html).
+// Cada sección indica con 📽️ qué filmina acompaña.
 //
-// 📖 ESTRUCTURA DE LA CLASE:
-// - 4.1: Fundamentos de Arrays (15 min)
-// - 4.2: Métodos y Propiedades (20 min)
-// - 4.3: Objetos Literales (15 min)
-// - 4.4-4.9: Actividades Prácticas (30 min)
-// - 4.10: Ejercicio Integrador (20 min)
-// - Ejercicios Extra (20 min)
+//   0. Repaso Clase 03: funciones y scope
 //
-// 🔧 CONCEPTOS CLAVE A ENSEÑAR:
-// - Índices (empiezan en 0)
-// - Propiedad length
-// - Bucles for tradicionales
-// - Acceso a propiedades de objetos
-// - Arrays de objetos
-// - Algoritmos básicos (filtrado, búsqueda, acumulación)
+//   MÓDULO 01: ARRAYS, LISTA DE ELEMENTOS
+//   1. ¿Qué es un array?                         📽️ 03
+//   2. Índices y la propiedad .length            📽️ 04
+//   3. Índice vs. cantidad total                 📽️ 05
+//   4. Acceso y modificación por índice          📽️ 06
 //
-// 💡 TIPS PARA LA EXPLICACIÓN:
-// - Usar analogías (cajón con compartimentos numerados)
-// - Mostrar ejemplos visuales en la consola
-// - Hacer preguntas interactivas
-// - Relacionar con situaciones reales
-// - Enfatizar la importancia de los bucles
-
-// ✅ 4.1 Fundamentos de Arrays
-// 🔸 Teoría:
-// Un array es una estructura que nos permite guardar varios valores en una sola variable.
-// Los elementos están ordenados por índices (comienzan en 0).
-// Podemos acceder, recorrer, modificar o eliminar elementos de un array.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Imaginen un cajón con compartimentos numerados del 0 en adelante.
-// En cada compartimento podemos guardar algo diferente: texto, números, etc."
-
-const frutas = ["manzana", "banana", "pera"];
-console.log("Ejemplo básico de array:", frutas[1]); // Accedemos a la banana (índice 1)
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué frutas[1] nos da 'banana' y no 'manzana'?"
-// RESPUESTA: Porque los índices empiezan en 0, no en 1
-
-const mezcla = ["texto", 42, true, [1, 2]]; // Arrays pueden tener distintos tipos de datos
-console.log("Array con tipos mixtos:", mezcla);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué tipos de datos pueden contener los arrays?"
-// RESPUESTA: Cualquier tipo: strings, números, booleanos, otros arrays, objetos, etc.
-
-// 🔸 Recorriendo un array con un bucle:
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Para ver todos los elementos, necesitamos recorrer el array uno por uno.
-// Usamos un bucle for que va desde 0 hasta el final del array."
-
-for (let i = 0; i < frutas.length; i++) {
-  console.log(`Fruta en posición ${i}: ${frutas[i]}`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué usamos frutas.length en lugar de un número fijo?"
-// RESPUESTA: Para que funcione con cualquier tamaño de array
-
-// ✅ 4.2 Métodos y Propiedades de los Arrays
-// 🔸 Teoría:
-// Los arrays tienen métodos que permiten transformarlos, modificarlos o filtrarlos.
-// Como no vamos a usar funciones como map/filter/reduce, vamos a simular su comportamiento con bucles.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Los arrays tienen 'herramientas' incorporadas, pero hoy vamos a crear las nuestras
-// usando solo bucles for. Esto nos ayuda a entender cómo funcionan por dentro."
-
-// push → agrega un elemento al final
-// pop → quita el último elemento
-// slice → copia una parte del array
-// map → transforma cada elemento
-// filter → filtra según una condición
-
-const numeros = [10, 20, 30, 40, 50];
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Vamos a simular el método 'push' que agrega elementos al final del array"
-
-// Simulamos push (agregar al final):
-numeros[numeros.length] = 60; // agregamos el 60 al final
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué numeros.length nos da la posición correcta para agregar?"
-// RESPUESTA: Porque length es el número de elementos, y los índices van de 0 a length-1
-
-// Simulamos pop (quitar último):
-numeros.length = numeros.length - 1; // quitamos el último (60)
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Reducir la longitud del array elimina los últimos elementos"
-
-// Simulamos slice (extraer parte del array del índice 1 al 3):
-let parte = [];
-for (let i = 1; i < 4; i++) {
-  parte[parte.length] = numeros[i];
-}
-console.log("Slice manual:", parte);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué elementos obtendremos con este slice?"
-// RESPUESTA: Los elementos en las posiciones 1, 2 y 3 (20, 30, 40)
-
-// Simulamos map (duplicar cada número):
-let dobles = [];
-for (let i = 0; i < numeros.length; i++) {
-  dobles[dobles.length] = numeros[i] * 2;
-}
-console.log("Doble de cada número:", dobles);
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Map transforma cada elemento. Aquí multiplicamos cada número por 2"
-
-// Simulamos filter (solo mayores a 25):
-let filtrados = [];
-for (let i = 0; i < numeros.length; i++) {
-  if (numeros[i] > 25) {
-    filtrados[filtrados.length] = numeros[i];
-  }
-}
-console.log("Mayores a 25:", filtrados);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué necesitamos la condición if dentro del bucle?"
-// RESPUESTA: Para decidir cuáles elementos incluir en el nuevo array
-
-// ✅ 4.3 Objetos Literales y su Relación con Arrays
-// 🔸 Teoría:
-// Un objeto es una colección de propiedades con claves y valores.
-// Se usan para representar entidades más estructuradas (persona, producto, usuario, etc).
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Los objetos son como fichas de información. Cada propiedad tiene un nombre y un valor.
-// Es como tener una tarjeta de identidad con nombre, edad, etc."
-
-const persona = {
-  nombre: "Ana",
-  edad: 28,
-  activo: true
-};
-console.log("Nombre de la persona:", persona.nombre);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Cómo accedemos a las propiedades de un objeto?"
-// RESPUESTA: Con punto (persona.nombre) o corchetes (persona["nombre"])
-
-// 🔸 Array de objetos
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora combinamos lo mejor de ambos: un array que contiene objetos.
-// Esto es muy útil para manejar listas de personas, productos, etc."
-
-const productos = [
-  { nombre: "lápiz", precio: 100 },
-  { nombre: "cuaderno", precio: 300 }
-];
-
-// Recorremos el array de objetos con bucle:
-for (let i = 0; i < productos.length; i++) {
-  console.log(`${productos[i].nombre} cuesta $${productos[i].precio}`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué usamos productos[i].nombre en lugar de productos.nombre?"
-// RESPUESTA: Porque productos[i] es el objeto en la posición i, y .nombre accede a su propiedad
-
-// ✅ 4.4 Actividad práctica
-// 🔸 Consigna:
-// Crear un array de objetos con datos de usuarios. Mostrar todos los usuarios, filtrar por edad >= 21
-// y agregar un nuevo usuario, sin usar funciones ni métodos como filter/map.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a resolver un problema real: gestionar una lista de usuarios.
-// Vamos paso a paso: primero creamos, luego mostramos, después filtramos y finalmente agregamos."
-
-let listaUsuarios = [
-  { nombre: "Carlos", edad: 30 },
-  { nombre: "Marta", edad: 22 },
-  { nombre: "Sofía", edad: 18 }
-];
-
-// 📝 PASO 1: Mostrar todos los usuarios
-console.log("Listado de usuarios:");
-for (let i = 0; i < listaUsuarios.length; i++) {
-  console.log(`${listaUsuarios[i].nombre}, ${listaUsuarios[i].edad} años`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué información mostramos de cada usuario?"
-// RESPUESTA: Nombre y edad
-
-// 📝 PASO 2: Filtrar usuarios mayores de 21 años
-let usuariosMayores = [];
-for (let i = 0; i < listaUsuarios.length; i++) {
-  if (listaUsuarios[i].edad >= 21) {
-    usuariosMayores[usuariosMayores.length] = listaUsuarios[i];
-  }
-}
-console.log("Usuarios mayores de edad:");
-for (let i = 0; i < usuariosMayores.length; i++) {
-  console.log(`${usuariosMayores[i].nombre}, ${usuariosMayores[i].edad} años`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué creamos un nuevo array usuariosMayores?"
-// RESPUESTA: Para guardar solo los usuarios que cumplen la condición
-
-// 📝 PASO 3: Agregar un nuevo usuario
-let nuevoUsuario = { nombre: "Elena", edad: 25 };
-listaUsuarios[listaUsuarios.length] = nuevoUsuario;
-
-console.log("Después de agregar a Elena:");
-for (let i = 0; i < listaUsuarios.length; i++) {
-  console.log(`${listaUsuarios[i].nombre}, ${listaUsuarios[i].edad} años`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Cómo sabemos que Elena se agregó correctamente?"
-// RESPUESTA: Porque aparece en la lista final y el array tiene un elemento más
-
-// ✅ 4.5 Ejemplo: Calcular el stock total de artículos
-// 🔸 Teoría:
-// Podemos recorrer un array de objetos y acumular los valores de una propiedad.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a resolver un problema de inventario: sumar todo el stock disponible.
-// Esto es muy común en aplicaciones reales."
-
-const articulos = [
-  { nombre: "Notebook", stock: 12 },
-  { nombre: "Mouse", stock: 34 },
-  { nombre: "Teclado", stock: 18 }
-];
-
-let stockTotal = 0;
-for (let i = 0; i < articulos.length; i++) {
-  stockTotal = stockTotal + articulos[i].stock;
-}
-console.log("Stock total:", stockTotal); // Resultado: 64
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué inicializamos stockTotal en 0?"
-// RESPUESTA: Porque necesitamos empezar desde cero para sumar
-
-// ✅ 4.6 Ejemplo: Agrupar personas por rol
-// 🔸 Teoría:
-// Podemos agrupar elementos de un array en un objeto clave-valor.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a organizar personas por su rol. Esto es útil para sistemas de permisos."
-
-const personal = [
-  { nombre: "Ana", rol: "admin" },
-  { nombre: "Luis", rol: "user" },
-  { nombre: "María", rol: "admin" },
-  { nombre: "Tomás", rol: "user" }
-];
-
-let personasPorRol = {};
-
-for (let i = 0; i < personal.length; i++) {
-  let rol = personal[i].rol;
-  let nombre = personal[i].nombre;
-
-  if (!personasPorRol[rol]) {
-    personasPorRol[rol] = [];
-  }
-
-  personasPorRol[rol][personasPorRol[rol].length] = nombre;
-}
-
-console.log("Personas agrupadas por rol:", personasPorRol);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué hace la línea 'if (!personasPorRol[rol])'?"
-// RESPUESTA: Verifica si ya existe un array para ese rol, si no, lo crea
-
-// ✅ 4.7 Actividad: Filtrar estudiantes aprobados
-// 🔸 Consigna:
-// Dado un array con nombre y nota de estudiantes, mostrar solo los nombres de los que aprobaron (nota >= 6)
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Vamos a resolver un problema escolar: identificar quiénes aprobaron el curso."
-
-const estudiantes = [
-  { nombre: "Lucía", nota: 8 },
-  { nombre: "Pedro", nota: 5 },
-  { nombre: "Valentina", nota: 9 },
-  { nombre: "Julián", nota: 3 }
-];
-
-let estudiantesAprobados = [];
-
-for (let i = 0; i < estudiantes.length; i++) {
-  if (estudiantes[i].nota >= 6) {
-    estudiantesAprobados[estudiantesAprobados.length] = estudiantes[i].nombre;
-  }
-}
-
-console.log("Estudiantes aprobados:", estudiantesAprobados); // ["Lucía", "Valentina"]
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué guardamos solo el nombre y no todo el objeto?"
-// RESPUESTA: Porque la consigna pide solo los nombres
-
-// ✅ 4.8 Actividad: Contar tareas completas y pendientes
-// 🔸 Consigna:
-// Dado un array de tareas con estado, contar cuántas están completas y cuántas pendientes.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a crear un sistema de gestión de tareas. Contaremos cuántas están hechas."
-
-const tareasLista = [
-  { titulo: "Estudiar arrays", completa: true },
-  { titulo: "Hacer ejercicio", completa: false },
-  { titulo: "Leer un libro", completa: true },
-  { titulo: "Preparar cena", completa: false }
-];
-
-let completas = 0;
-let pendientes = 0;
-
-for (let i = 0; i < tareasLista.length; i++) {
-  if (tareasLista[i].completa) {
-    completas++;
-  } else {
-    pendientes++;
-  }
-}
-
-console.log("Resumen de tareas:");
-console.log("Completas:", completas);
-console.log("Pendientes:", pendientes);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué usamos dos contadores separados?"
-// RESPUESTA: Para llevar la cuenta de cada tipo de tarea por separado
-
-// ✅ 4.9 Actividad: Producto más caro
-// 🔸 Consigna:
-// Dado un array con nombre y precio de productos, encontrar cuál es el más caro.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a encontrar el producto más caro. Esto es útil para análisis de precios."
-
-const catalogo = [
-  { nombre: "Zapatillas", precio: 15000 },
-  { nombre: "Campera", precio: 22000 },
-  { nombre: "Gorra", precio: 8000 }
-];
-
-let masCaro = catalogo[0];
-
-for (let i = 1; i < catalogo.length; i++) {
-  if (catalogo[i].precio > masCaro.precio) {
-    masCaro = catalogo[i];
-  }
-}
-
-console.log("Producto más caro:", masCaro.nombre, "($", masCaro.precio, ")");
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué empezamos con masCaro = catalogo[0]?"
-// RESPUESTA: Necesitamos un punto de partida para comparar
-
-// ✅ 4.10 Ejercicio integrador final
-// 🔸 Consigna:
-// Crear un array de objetos llamado 'empleados', cada uno con las propiedades:
-// nombre (string), edad (número), departamento (string) y salario (número).
-// Realizar las siguientes tareas sin usar métodos predefinidos de arrays (map, filter, reduce, etc):
-// 1) Mostrar la lista completa de empleados.
-// 2) Filtrar los empleados que trabajan en "Ventas".
-// 3) Calcular el salario total de todos los empleados.
-// 4) Mostrar el nombre del empleado más joven.
-// 5) Agregar un nuevo empleado al array.
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Este es nuestro ejercicio más completo. Vamos a crear un sistema de gestión de empleados
-// que combine todo lo que hemos aprendido."
-
-let empleados = [
-  { nombre: "Juan", edad: 28, departamento: "Ventas", salario: 50000 },
-  { nombre: "Ana", edad: 34, departamento: "Marketing", salario: 60000 },
-  { nombre: "Luis", edad: 22, departamento: "Ventas", salario: 45000 },
-  { nombre: "Marta", edad: 30, departamento: "Desarrollo", salario: 70000 }
-];
-
-// 📝 PASO 1: Mostrar la lista completa
-console.log("Lista completa de empleados:");
-for (let i = 0; i < empleados.length; i++) {
-  console.log(`${empleados[i].nombre}, ${empleados[i].edad} años, depto: ${empleados[i].departamento}, salario: $${empleados[i].salario}`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué información mostramos de cada empleado?"
-// RESPUESTA: Nombre, edad, departamento y salario
-
-// 📝 PASO 2: Filtrar empleados de Ventas
-let empleadosVentas = [];
-for (let i = 0; i < empleados.length; i++) {
-  if (empleados[i].departamento === "Ventas") {
-    empleadosVentas[empleadosVentas.length] = empleados[i];
-  }
-}
-console.log("Empleados que trabajan en Ventas:");
-for (let i = 0; i < empleadosVentas.length; i++) {
-  console.log(`${empleadosVentas[i].nombre}, ${empleadosVentas[i].edad} años`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué usamos === en lugar de ==?"
-// RESPUESTA: Para comparación estricta (tipo y valor)
-
-// 📝 PASO 3: Calcular salario total
-let salarioTotal = 0;
-for (let i = 0; i < empleados.length; i++) {
-  salarioTotal += empleados[i].salario;
-}
-console.log("Salario total de empleados: $", salarioTotal);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué operador usamos para sumar?"
-// RESPUESTA: += (operador de asignación compuesta)
-
-// 📝 PASO 4: Nombre del empleado más joven
-let empleadoMasJoven = empleados[0];
-for (let i = 1; i < empleados.length; i++) {
-  if (empleados[i].edad < empleadoMasJoven.edad) {
-    empleadoMasJoven = empleados[i];
-  }
-}
-console.log("Empleado más joven:", empleadoMasJoven.nombre, empleadoMasJoven.edad, "años");
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué comparamos con < en lugar de >?"
-// RESPUESTA: Porque buscamos el más joven (menor edad)
-
-// 📝 PASO 5: Agregar nuevo empleado
-let nuevoEmpleado = { nombre: "Sofía", edad: 26, departamento: "Marketing", salario: 55000 };
-empleados[empleados.length] = nuevoEmpleado;
-
-console.log("Lista actualizada después de agregar nuevo empleado:");
-for (let i = 0; i < empleados.length; i++) {
-  console.log(`${empleados[i].nombre}, ${empleados[i].edad} años, depto: ${empleados[i].departamento}, salario: $${empleados[i].salario}`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué pasaría si intentáramos agregar un empleado sin todas las propiedades?"
-// RESPUESTA: Podría causar errores al intentar acceder a propiedades undefined
-
-// ======================
-// 🔔 RESUMEN TEÓRICO FINAL
-// ======================
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Vamos a repasar los conceptos más importantes que hemos visto hoy"
-
-// 1) Array:
-// - Estructura para guardar colecciones ordenadas de elementos.
-// - Los índices empiezan en 0.
-// - Podemos acceder, modificar, recorrer sus elementos usando índices y bucles.
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué los índices empiezan en 0?"
-// RESPUESTA: Es una convención en programación que facilita los cálculos
-
-// 2) Propiedades y métodos básicos:
-// - length: propiedad que indica la cantidad de elementos.
-// - push/pop: agregan o quitan elementos al final (aquí simulados con length).
-// - slice, map, filter: permiten extraer, transformar o filtrar arrays (aquí simulados con bucles).
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Cuál es la diferencia entre propiedades y métodos?"
-// RESPUESTA: Las propiedades son valores, los métodos son funciones
-
-// 3) Objetos literales:
-// - Colección de pares clave:valor.
-// - Usados para representar entidades con características (persona, producto, etc).
-// - Se accede con objeto.propiedad o objeto["propiedad"].
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Cuándo usaríamos objeto['propiedad'] en lugar de objeto.propiedad?"
-// RESPUESTA: Cuando el nombre de la propiedad tiene espacios o caracteres especiales
-
-// 4) Array de objetos:
-// - Muy útil para manejar listas de entidades con múltiples atributos.
-// - Podemos recorrerlo con bucles para leer o modificar.
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué son tan útiles los arrays de objetos?"
-// RESPUESTA: Porque permiten manejar datos complejos de manera organizada
-
-// 5) Algoritmos básicos con arrays y objetos:
-// - Recorrer para filtrar según condición.
-// - Acumular valores (sumas, conteos).
-// - Encontrar máximos o mínimos.
-// - Agrupar datos en objetos clave-valor.
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué otros algoritmos podríamos implementar?"
-// RESPUESTA: Ordenamiento, búsqueda, eliminación de duplicados, etc.
-
-// 6) Restricción sin métodos:
-// - Si no se usan métodos avanzados (map, filter, reduce), se deben usar bucles tradicionales para resolver.
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué es importante entender los bucles antes de usar métodos avanzados?"
-// RESPUESTA: Porque los métodos avanzados usan bucles internamente
-
-// ======================
-// 🔔 EJERCICIO EXTRA 1
-// ======================
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a practicar con ejercicios adicionales para reforzar lo aprendido"
-
-// Consigna:
-// Dado un array de productos con nombre y cantidad en stock,
-// mostrar:
-// a) Lista completa de productos.
-// b) Sumar el total de stock disponible.
-// c) Mostrar los productos con stock menor a 10.
-
-// Explicación:
-// Vamos a recorrer el array con un bucle for para imprimir, acumular y filtrar según condición.
-
-// Resolución:
-const productosExtra = [
-  { nombre: "Camisa", stock: 12 },
-  { nombre: "Pantalón", stock: 7 },
-  { nombre: "Zapatos", stock: 20 },
-  { nombre: "Corbata", stock: 5 }
-];
-
-// a) Lista completa
-console.log("Lista de productos:");
-for (let i = 0; i < productosExtra.length; i++) {
-  console.log(`${productosExtra[i].nombre}, stock: ${productosExtra[i].stock}`);
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué información mostramos de cada producto?"
-// RESPUESTA: Nombre y cantidad en stock
-
-// b) Sumar total stock
-let stockTotalExtra = 0;
-for (let i = 0; i < productosExtra.length; i++) {
-  stockTotalExtra += productosExtra[i].stock;
-}
-console.log("Stock total disponible:", stockTotalExtra);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Por qué usamos += en lugar de =?"
-// RESPUESTA: Para acumular la suma, no reemplazar el valor
-
-// c) Productos con stock menor a 10
-console.log("Productos con stock menor a 10:");
-for (let i = 0; i < productosExtra.length; i++) {
-  if (productosExtra[i].stock < 10) {
-    console.log(`${productosExtra[i].nombre}, stock: ${productosExtra[i].stock}`);
-  }
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Cuántos productos tienen stock menor a 10?"
-// RESPUESTA: 2 (Pantalón y Corbata)
-
-// ======================
-// 🔔 EJERCICIO EXTRA 2
-// ======================
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Ahora vamos a calcular promedios, que es muy común en aplicaciones reales"
-
-// Consigna:
-// Dado un array de estudiantes con nombre y notas,
-// calcular el promedio general y mostrar los estudiantes que están por encima del promedio.
-
-// Explicación:
-// Primero calculamos la suma total de las notas y dividimos para obtener el promedio.
-// Luego recorremos nuevamente para mostrar quienes tienen nota mayor al promedio.
-
-// Resolución:
-const estudiantesExtra = [
-  { nombre: "Sofia", nota: 7 },
-  { nombre: "Diego", nota: 5 },
-  { nombre: "Clara", nota: 8 },
-  { nombre: "Javier", nota: 6 }
-];
-
-// Calcular promedio
-let sumaNotas = 0;
-for (let i = 0; i < estudiantesExtra.length; i++) {
-  sumaNotas += estudiantesExtra[i].nota;
-}
-let promedio = sumaNotas / estudiantesExtra.length;
-console.log("Promedio general:", promedio.toFixed(2));
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué hace toFixed(2)?"
-// RESPUESTA: Limita el número a 2 decimales
-
-// Mostrar estudiantes con nota > promedio
-console.log("Estudiantes con nota mayor al promedio:");
-for (let i = 0; i < estudiantesExtra.length; i++) {
-  if (estudiantesExtra[i].nota > promedio) {
-    console.log(`${estudiantesExtra[i].nombre} - Nota: ${estudiantesExtra[i].nota}`);
-  }
-}
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Cuántos estudiantes están por encima del promedio?"
-// RESPUESTA: 2 (Sofia y Clara)
-
-// ======================
-// 🔔 EJERCICIO EXTRA 3
-// ======================
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Finalmente, vamos a resolver un problema de nómina que es muy práctico"
-
-// Consigna:
-// Dado un array con empleados que tienen nombre, horas trabajadas y tarifa por hora,
-// calcular el pago total por empleado y mostrar el total a pagar por todos.
-
-// Explicación:
-// Recorreremos el array para calcular el pago individual (horas * tarifa)
-// y acumularemos para el total general.
-
-// Resolución:
-const empleadosExtra = [
-  { nombre: "Luis", horas: 40, tarifa: 300 },
-  { nombre: "Marta", horas: 35, tarifa: 350 },
-  { nombre: "Pedro", horas: 45, tarifa: 280 }
-];
-
-let pagoTotal = 0;
-console.log("Pagos individuales:");
-for (let i = 0; i < empleadosExtra.length; i++) {
-  let pago = empleadosExtra[i].horas * empleadosExtra[i].tarifa;
-  pagoTotal += pago;
-  console.log(`${empleadosExtra[i].nombre} - Pago: $${pago}`);
-}
-console.log("Total a pagar a todos los empleados: $", pagoTotal);
-
-// 💬 PREGUNTA PARA LA CLASE:
-// "¿Qué operación matemática usamos para calcular el pago individual?"
-// RESPUESTA: Multiplicación (horas * tarifa)
-
-// ======================
-// 🎯 CIERRE DE LA CLASE
-// ======================
-
-// 📝 EXPLICACIÓN PARA LA CLASE:
-// "Hemos cubierto los fundamentos de arrays y objetos. Estos conceptos son la base
-// para muchas aplicaciones web y de programación en general."
-
-// 💬 PREGUNTAS FINALES PARA LA CLASE:
-// 1. "¿Qué aprendieron hoy que les pareció más útil?"
-// 2. "¿En qué situaciones reales usarían arrays de objetos?"
-// 3. "¿Qué dudas les quedaron sobre los conceptos vistos?"
-
-// 🔧 PRÓXIMOS PASOS:
-// - Practicar con más ejercicios
-// - Explorar métodos avanzados (map, filter, reduce)
-// - Aplicar estos conceptos en proyectos reales
-
-// ======================
-// 🔔 INTERFAZ WEB - FUNCIONALIDAD
-// ======================
-
-// Función para mostrar resultados en la interfaz
-function mostrarResultado(elementId, contenido) {
-  const elemento = document.getElementById(elementId);
-  if (elemento) {
-    elemento.textContent = contenido;
-  }
-}
-
-// Función para capturar console.log y mostrarlo en la interfaz
-function capturarConsoleLog() {
-  const outputs = {};
-  
-  // Guardar el console.log original
-  const originalLog = console.log;
-  
-  // Sobrescribir console.log para capturar la salida
-  console.log = function(...args) {
-    // Llamar al console.log original
-    originalLog.apply(console, args);
-    
-    // Convertir los argumentos a string
-    const mensaje = args.map(arg => {
-      if (typeof arg === 'object') {
-        return JSON.stringify(arg, null, 2);
-      }
-      return String(arg);
-    }).join(' ');
-    
-    // Determinar a qué sección pertenece el mensaje
-    let seccionActual = '';
-    
-    if (mensaje.includes('Ejemplo básico') || mensaje.includes('Fruta en posición')) {
-      seccionActual = 'fundamentos-output';
-    } else if (mensaje.includes('Slice manual') || mensaje.includes('Doble de cada número') || mensaje.includes('Mayores a 25')) {
-      seccionActual = 'metodos-output';
-    } else if (mensaje.includes('Nombre de la persona') || mensaje.includes('cuesta $')) {
-      seccionActual = 'objetos-output';
-    } else if (mensaje.includes('Listado de usuarios') || mensaje.includes('Usuarios mayores de edad') || mensaje.includes('Después de agregar a Elena')) {
-      seccionActual = 'usuarios-output';
-    } else if (mensaje.includes('Stock total:')) {
-      seccionActual = 'stock-output';
-    } else if (mensaje.includes('Personas agrupadas por rol:')) {
-      seccionActual = 'roles-output';
-    } else if (mensaje.includes('Estudiantes aprobados:')) {
-      seccionActual = 'estudiantes-output';
-    } else if (mensaje.includes('Resumen de tareas:')) {
-      seccionActual = 'tareas-output';
-    } else if (mensaje.includes('Producto más caro:')) {
-      seccionActual = 'productos-output';
-    } else if (mensaje.includes('Lista completa de empleados') || mensaje.includes('Empleados que trabajan en Ventas') || mensaje.includes('Salario total de empleados') || mensaje.includes('Empleado más joven') || mensaje.includes('Lista actualizada después de agregar')) {
-      seccionActual = 'empleados-output';
-    } else if (mensaje.includes('Lista de productos:') || mensaje.includes('Stock total disponible:') || mensaje.includes('Productos con stock menor a 10:')) {
-      seccionActual = 'productos-extra-output';
-    } else if (mensaje.includes('Promedio general:') || mensaje.includes('Estudiantes con nota mayor al promedio:')) {
-      seccionActual = 'estudiantes-extra-output';
-    } else if (mensaje.includes('Pagos individuales:') || mensaje.includes('Total a pagar a todos los empleados:')) {
-      seccionActual = 'pagos-output';
+//   MÓDULO 02: MÉTODOS
+//   5. push y pop                                📽️ 09
+//   6. unshift y shift                           📽️ 10 y 11
+//   7. includes e indexOf                        📽️ 12
+//   8. sort, reverse y join                      📽️ 13
+//   9. splice                                    📽️ 14 y 15
+//
+//   MÓDULO 03: RECORRER ARRAYS
+//   10. El for clásico                           📽️ 19
+//   11. for...of                                 📽️ 20
+//   12. Arrays anidados                          📽️ 21
+//   13. Recorrer arrays anidados                 📽️ 22
+//   14. Errores comunes con arrays anidados      📽️ 23
+//   15. Práctica en vivo                         📽️ 24
+//   16. Todo junto: mini simulador (Pre-Entrega 4) 📽️ 25
+// ==========================================================
+
+
+// ==========================================================
+// 0. REPASO CLASE 03: FUNCIONES Y SCOPE
+// ==========================================================
+/*
+  ¿QUÉ ES UNA FUNCIÓN?
+  Es un bloque de código con nombre que hace una tarea puntual. La
+  escribimos UNA vez y la usamos (la "llamamos") todas las veces que
+  queramos. Así evitamos repetir código: si hay que cambiar algo, se
+  cambia en un solo lugar.
+
+  Tiene dos momentos:
+    1) DECLARARLA: le damos nombre y escribimos qué hace.
+    2) LLAMARLA (invocarla): la ejecutamos escribiendo su nombre + ().
+       Si solo la declaramos y nunca la llamamos, no pasa nada.
+
+    function nombreDeLaFuncion(parametro1, parametro2) {
+      // instrucciones
+      return resultado
     }
-    
-    // Acumular mensajes por sección
-    if (seccionActual) {
-      if (!outputs[seccionActual]) {
-        outputs[seccionActual] = '';
-      }
-      outputs[seccionActual] += mensaje + '\n';
-    }
-  };
-  
-  // Ejecutar todo el código existente
-  setTimeout(() => {
-    // Restaurar console.log original
-    console.log = originalLog;
-    
-    // Mostrar resultados en la interfaz
-    for (const [elementId, contenido] of Object.entries(outputs)) {
-      mostrarResultado(elementId, contenido);
-    }
-  }, 100);
+    nombreDeLaFuncion(argumento1, argumento2)
+
+  PARÁMETROS Y ARGUMENTOS
+  - Parámetros: las variables que aparecen entre () al DECLARAR. Son
+    "espacios vacíos" que la función espera recibir.
+  - Argumentos: los valores reales que le pasamos al LLAMARLA. Llenan
+    esos espacios, en el mismo orden.
+  - Si nos olvidamos de pasar un argumento, ese parámetro vale undefined.
+
+  RETURN
+  - return DEVUELVE un resultado a quien llamó la función, para poder
+    guardarlo en una variable o usarlo en otra cuenta.
+  - Cuando se ejecuta un return, la función TERMINA: lo que está abajo
+    no se ejecuta.
+  - Si una función no tiene return, devuelve undefined.
+  - Ojo: console.log solo MUESTRA un valor; return lo DEVUELVE para
+    seguir usándolo.
+
+  FUNCIÓN FLECHA (arrow function)
+  - Es una forma más corta de escribir funciones:
+      const nombre = (parametros) => { instrucciones }
+  - Si tiene una sola expresión, se pueden sacar las llaves y el return
+    queda implícito.
+  - Con un solo parámetro, los paréntesis son opcionales.
+
+  SCOPE (alcance)
+  - Global: variables declaradas afuera de todo. Se ven en todos lados.
+  - Local: variables declaradas dentro de una función (o de un bloque
+    {} con let/const). Solo existen ahí adentro.
+  - Desde adentro se puede ver lo de afuera, pero desde afuera NO se
+    puede ver lo de adentro.
+*/
+
+// Repaso 1: declarar y llamar una función (sin parámetros ni return)
+function saludarAlCurso() {
+  console.log("¡Hola, comisión! Arrancamos la clase 04 🚀")
+}
+saludarAlCurso()   // la llamamos una vez...
+saludarAlCurso()   // ...y la podemos volver a llamar las veces que queramos
+
+// Repaso 2: parámetros y argumentos
+function presentarAlumno(nombre, ciudad) {   // nombre y ciudad son PARÁMETROS
+  console.log(nombre + " se suma desde " + ciudad)
+}
+presentarAlumno("Lucía", "Rosario")      // "Lucía" y "Rosario" son ARGUMENTOS
+presentarAlumno("Tomás", "Mendoza")
+presentarAlumno("Sofía")                 // Sofía se suma desde undefined 👀
+
+// Repaso 3: return para guardar y reutilizar el resultado
+function calcularPrecioFinal(precio, descuento) {
+  return precio - precio * descuento
+}
+const precioConDescuento = calcularPrecioFinal(10000, 0.2)
+console.log("Precio final: $" + precioConDescuento)   // Precio final: $8000
+
+// Como devuelve un valor, lo podemos usar en otra cuenta
+const totalDosProductos = calcularPrecioFinal(10000, 0.2) + calcularPrecioFinal(5000, 0.1)
+console.log("Total de los dos productos: $" + totalDosProductos)   // $12500
+
+// Repaso 4: console.log vs return
+function mostrarDoble(numero) {
+  console.log(numero * 2)   // solo lo muestra
+}
+function devolverDoble(numero) {
+  return numero * 2         // lo devuelve
+}
+const resultadoA = mostrarDoble(4)    // imprime 8...
+const resultadoB = devolverDoble(4)
+console.log(resultadoA)   // undefined → mostrarDoble no tiene return
+console.log(resultadoB)   // 8
+
+// Repaso 5: función flecha con return implícito
+const esMayorDeEdad = edad => edad >= 18
+console.log(esMayorDeEdad(16))   // false
+console.log(esMayorDeEdad(25))   // true
+
+// La misma idea, escrita de las 3 formas
+function sumarEnvio(precio) {
+  return precio + 1500
+}
+const sumarEnvioFlecha = (precio) => {
+  return precio + 1500
+}
+const sumarEnvioCorta = precio => precio + 1500
+console.log(sumarEnvio(3000), sumarEnvioFlecha(3000), sumarEnvioCorta(3000))   // 4500 4500 4500
+
+// Repaso 6: scope global y local
+const simboloMoneda = "$"                  // global: se ve en todos lados
+function mostrarPrecio(monto) {
+  const textoPrecio = simboloMoneda + monto   // local: solo existe acá adentro
+  console.log(textoPrecio)
+}
+mostrarPrecio(1500)                        // $1500
+// console.log(textoPrecio)                // ❌ ReferenceError: textoPrecio is not defined
+
+/*
+  Y ahora, la pregunta que nos lleva al tema de hoy:
+  si quisiéramos guardar los precios de 30 productos... ¿crearíamos 30
+  variables? precio1, precio2, precio3... 😵
+*/
+
+
+// ##########################################################
+// MÓDULO 01: ARRAYS, LISTA DE ELEMENTOS             📽️ 02
+// ##########################################################
+
+
+// ==========================================================
+// 1. ¿QUÉ ES UN ARRAY?                              📽️ 03
+// ==========================================================
+/*
+  Un array es una estructura que nos permite guardar MUCHOS valores en
+  UNA sola variable. Es como una caja con compartimentos numerados: cada
+  compartimento guarda un dato.
+
+  Sintaxis: corchetes [] y los elementos separados por comas.
+
+    const nombreDelArray = [elemento1, elemento2, elemento3]
+
+  - Puede guardar cualquier tipo de dato: strings, números, booleanos...
+  - Se pueden mezclar tipos, pero es mala práctica: lo prolijo es que
+    todos los elementos sean del mismo tipo.
+  - Un array vacío [] está listo para llenarse después.
+*/
+
+// Ejemplo 1: un array de strings
+const series = ["Breaking Bad", "Dark", "Stranger Things"]
+console.log(series)
+
+// Ejemplo 2: un array de números
+const temperaturasSemana = [18, 21, 19, 25, 23, 17, 20]
+console.log(temperaturasSemana)
+
+// Ejemplo 3: un array vacío
+const carrito = []
+console.log(carrito)   // []
+
+// Ejemplo con document.write: mostrar el array en la página
+document.write("<h2>1. Mis series favoritas</h2>")
+document.write("<p>" + series + "</p>")
+// Al concatenar un array con un string, JS lo convierte a texto separado por comas
+
+
+// ==========================================================
+// 2. ÍNDICES Y LA PROPIEDAD .length                 📽️ 04
+// ==========================================================
+/*
+  Dos reglas de oro:
+
+  A) Los índices empiezan en 0.
+     El primer elemento está en la posición 0, el segundo en la 1, etc.
+
+       const colores = ["rojo", "verde", "azul"]
+       índice:            0        1        2
+
+  B) .length nos dice cuántos elementos tiene el array.
+     Es una PROPIEDAD (no lleva paréntesis) y devuelve un number.
+
+  Por eso el último índice SIEMPRE es length - 1.
+*/
+
+// Ejemplo 1: los índices de cada elemento
+const colores = ["rojo", "verde", "azul"]
+console.log(colores[0])   // "rojo"  → índice 0
+console.log(colores[1])   // "verde" → índice 1
+console.log(colores[2])   // "azul"  → índice 2
+
+// Ejemplo 2: .length
+console.log(colores.length)              // 3
+console.log(temperaturasSemana.length)   // 7
+console.log(carrito.length)              // 0
+
+// Ejemplo 3: el último elemento con length - 1
+console.log(series[series.length - 1])   // "Stranger Things"
+
+
+// ==========================================================
+// 3. ÍNDICE VS. CANTIDAD TOTAL                      📽️ 05
+// ==========================================================
+/*
+  Error muy común: confundir el índice con la cantidad de elementos.
+  Si un array tiene 3 elementos (length 3), la posición 3 NO existe.
+
+  JavaScript no lanza un error: devuelve undefined. Es un error
+  "silencioso", por eso hay que tener cuidado.
+*/
+
+const podio = ["Oro", "Plata", "Bronce"]
+console.log(podio.length)       // 3
+console.log(podio[3])           // undefined ❌ la posición 3 no existe
+console.log(podio[podio.length - 1])   // "Bronce" ✅
+
+// 👉 Pregunta para la clase: ¿qué imprime podio[-1]? ¿Y podio[10]?
+
+
+// ==========================================================
+// 4. ACCESO Y MODIFICACIÓN POR ÍNDICE               📽️ 06
+// ==========================================================
+/*
+  Un array es como un estante con cajas numeradas: para usar una caja no
+  hay que vaciar todo el estante, solo saber su número.
+
+  - Leer:      array[indice]
+  - Modificar: array[indice] = nuevoValor   (pisa el valor anterior)
+
+  Aunque el array sea const, sus elementos SÍ se pueden cambiar: lo que
+  no se puede es reasignar la variable entera (colores = [...]).
+*/
+
+// Ejemplo 1: leer un valor y usarlo
+const dias = ["lunes", "martes", "miércoles", "jueves", "viernes"]
+console.log("Hoy es " + dias[2])   // Hoy es miércoles
+
+// Ejemplo 2: modificar un valor
+const menuDelDia = ["Milanesa", "Fideos", "Ensalada"]
+menuDelDia[1] = "Ravioles"          // se acabaron los fideos
+console.log(menuDelDia)             // ["Milanesa", "Ravioles", "Ensalada"]
+
+// Ejemplo 3: usar un valor del array en una cuenta
+const precios = [1200, 850, 3000]
+const totalPrimeros2 = precios[0] + precios[1]
+console.log("Total de los dos primeros: $" + totalPrimeros2)   // $2050
+
+
+// ##########################################################
+// MÓDULO 02: MÉTODOS                                📽️ 08
+// ##########################################################
+/*
+  Un MÉTODO es una función que ya viene incorporada en el array.
+  Se usa con un punto: nombreDelArray.metodo()
+  (Igual que console.log: "console" es el objeto y "log" el método.)
+*/
+
+
+// ==========================================================
+// 5. push Y pop                                     📽️ 09
+// ==========================================================
+/*
+  Trabajan sobre el FINAL del array. Son los más usados.
+
+  push(elemento) → agrega uno o más elementos al final.
+  pop()          → quita el último elemento.
+
+  Ambos MODIFICAN el array original.
+*/
+
+// Ejemplo 1: push → agregar canciones a una playlist
+const playlist = ["Canción A", "Canción B"]
+playlist.push("Canción C")
+console.log(playlist)          // ["Canción A", "Canción B", "Canción C"]
+playlist.push("Canción D", "Canción E")   // se pueden agregar varios
+console.log(playlist.length)   // 5
+
+// Ejemplo 2: pop → quitar la última
+playlist.pop()
+console.log(playlist)          // ["Canción A", "Canción B", "Canción C", "Canción D"]
+
+// Ejemplo 3: pop DEVUELVE el elemento que quitó → lo podemos guardar
+const ultimaQuitada = playlist.pop()
+console.log("Se quitó: " + ultimaQuitada)   // Se quitó: Canción D
+
+
+// ==========================================================
+// 6. unshift Y shift                            📽️ 10 y 11
+// ==========================================================
+/*
+  Trabajan sobre el INICIO del array.
+
+  unshift(elemento) → agrega al principio. Los demás se corren a la
+                      derecha (sus índices suben 1).
+  shift()           → quita el primero. Los demás se corren a la
+                      izquierda (sus índices bajan 1).
+
+  Cuadro para recordar (filmina 11):
+    push    → agregar → final
+    unshift → agregar → inicio
+    pop     → quitar  → final
+    shift   → quitar  → inicio
+*/
+
+// Ejemplo 1: unshift → un turno urgente pasa primero
+const turnosMedico = ["Pérez", "Gómez", "López"]
+turnosMedico.unshift("Urgencia")
+console.log(turnosMedico)      // ["Urgencia", "Pérez", "Gómez", "López"]
+
+// Ejemplo 2: shift → atender al primero de la fila
+const atendido = turnosMedico.shift()
+console.log("Atendiendo a: " + atendido)   // Atendiendo a: Urgencia
+console.log(turnosMedico)      // ["Pérez", "Gómez", "López"]
+
+// Ejemplo 3: los 4 métodos juntos
+const fila = ["Ana"]
+fila.push("Beto")       // ["Ana", "Beto"]
+fila.unshift("Caro")    // ["Caro", "Ana", "Beto"]
+fila.pop()              // ["Caro", "Ana"]
+fila.shift()            // ["Ana"]
+console.log(fila)       // 👉 antes de ejecutar: ¿qué queda en la fila?
+
+
+// ==========================================================
+// 7. includes E indexOf                             📽️ 12
+// ==========================================================
+/*
+  Sirven para BUSCAR. Antes de usar un dato, conviene saber si existe.
+
+  includes(elemento) → devuelve true si está, false si no está.
+  indexOf(elemento)  → devuelve la posición (índice) donde está,
+                       o -1 si no está.
+
+  Ojo: distinguen mayúsculas y minúsculas ("Café" !== "café").
+*/
+
+// Ejemplo 1: includes → ¿está invitado?
+const invitados = ["Lucía", "Martín", "Sofía", "Tomás"]
+console.log(invitados.includes("Sofía"))   // true
+console.log(invitados.includes("Pedro"))   // false
+
+// Ejemplo 2: indexOf → ¿en qué lugar está?
+console.log(invitados.indexOf("Martín"))   // 1
+console.log(invitados.indexOf("Pedro"))    // -1
+
+// Ejemplo 3: includes dentro de un if
+const nombreEnLaPuerta = "Tomás"
+if (invitados.includes(nombreEnLaPuerta)) {
+  console.log("¡Bienvenido, " + nombreEnLaPuerta + "! 🎉")
+} else {
+  console.log("Lo siento, no estás en la lista")
 }
 
-// Función para manejar la navegación
-function inicializarNavegacion() {
-  const navBtns = document.querySelectorAll('.nav-btn');
-  const sections = document.querySelectorAll('.content-section');
-  
-  navBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetSection = btn.getAttribute('data-section');
-      
-      // Remover clase active de todos los botones y secciones
-      navBtns.forEach(b => b.classList.remove('active'));
-      sections.forEach(s => s.classList.remove('active'));
-      
-      // Agregar clase active al botón clickeado y su sección correspondiente
-      btn.classList.add('active');
-      document.getElementById(targetSection).classList.add('active');
-    });
-  });
-}
 
-// Función para inicializar la aplicación
-function inicializarApp() {
-  // Inicializar navegación
-  inicializarNavegacion();
-  
-  // Capturar console.log y mostrar en interfaz
-  capturarConsoleLog();
-  
-  // Ejecutar todo el código de arrays y objetos
-  ejecutarCodigoCompleto();
-}
+// ==========================================================
+// 8. sort, reverse Y join                           📽️ 13
+// ==========================================================
+/*
+  sort()           → ordena los elementos alfabéticamente.
+  reverse()        → invierte el orden.
+  join(separador)  → une todos los elementos en UN string, con el
+                     separador que le pasemos.
 
-// Función que ejecuta todo el código de arrays y objetos
-function ejecutarCodigoCompleto() {
-  // ✅ 4.1 Fundamentos de Arrays
-  const frutas = ["manzana", "banana", "pera"];
-  console.log("Ejemplo básico de array:", frutas[1]);
+  sort y reverse MODIFICAN el array original.
+  join NO lo modifica: devuelve un string nuevo.
 
-  const mezcla = ["texto", 42, true, [1, 2]];
-  console.log("Array con tipos mixtos:", mezcla);
+  ⚠️ sort ordena como si todo fuera texto: con números puede dar
+  resultados raros (ver Ejemplo 4).
+*/
 
-  for (let i = 0; i < frutas.length; i++) {
-    console.log(`Fruta en posición ${i}: ${frutas[i]}`);
-  }
+// Ejemplo 1: sort
+const paises = ["Uruguay", "Argentina", "Perú", "Chile"]
+paises.sort()
+console.log(paises)    // ["Argentina", "Chile", "Perú", "Uruguay"]
 
-  // ✅ 4.2 Métodos y Propiedades de los Arrays
-  const numeros = [10, 20, 30, 40, 50];
+// Ejemplo 2: reverse
+const pasos = ["Paso 1", "Paso 2", "Paso 3"]
+pasos.reverse()
+console.log(pasos)     // ["Paso 3", "Paso 2", "Paso 1"]
 
-  numeros[numeros.length] = 60;
-  numeros.length = numeros.length - 1;
+// Ejemplo 3: join con distintos separadores
+console.log(paises.join(", "))     // Argentina, Chile, Perú, Uruguay
+console.log(paises.join(" 🌎 "))   // Argentina 🌎 Chile 🌎 Perú 🌎 Uruguay
 
-  let parte = [];
-  for (let i = 1; i < 4; i++) {
-    parte[parte.length] = numeros[i];
-  }
-  console.log("Slice manual:", parte);
+// Ejemplo 4: la trampa de sort con números
+const edades = [9, 100, 25]
+edades.sort()
+console.log(edades)    // [100, 25, 9] 😮 → compara "1", "2" y "9" como texto
 
-  let dobles = [];
-  for (let i = 0; i < numeros.length; i++) {
-    dobles[dobles.length] = numeros[i] * 2;
-  }
-  console.log("Doble de cada número:", dobles);
+// Ejemplo con document.write: join para mostrar una lista prolija
+document.write("<h2>8. Países ordenados</h2>")
+document.write("<p>" + paises.join(" - ") + "</p>")
 
-  let filtrados = [];
-  for (let i = 0; i < numeros.length; i++) {
-    if (numeros[i] > 25) {
-      filtrados[filtrados.length] = numeros[i];
-    }
-  }
-  console.log("Mayores a 25:", filtrados);
 
-  // ✅ 4.3 Objetos Literales
-  const persona = {
-    nombre: "Ana",
-    edad: 28,
-    activo: true
-  };
-  console.log("Nombre de la persona:", persona.nombre);
+// ==========================================================
+// 9. splice                                     📽️ 14 y 15
+// ==========================================================
+/*
+  Agrega, elimina o reemplaza elementos en CUALQUIER posición.
+  Modifica el array original.
 
-  const productos = [
-    { nombre: "lápiz", precio: 100 },
-    { nombre: "cuaderno", precio: 300 }
-  ];
+    array.splice(inicio, cantidad, elemento1, elemento2, ...)
 
-  for (let i = 0; i < productos.length; i++) {
-    console.log(`${productos[i].nombre} cuesta $${productos[i].precio}`);
-  }
+  - inicio:   índice donde empieza el cambio.
+  - cantidad: cuántos elementos eliminar desde ahí (0 = ninguno).
+  - elementos (opcionales): los que se agregan en ese lugar.
 
-  // ✅ 4.4 Actividad práctica
-  let listaUsuarios = [
-    { nombre: "Carlos", edad: 30 },
-    { nombre: "Marta", edad: 22 },
-    { nombre: "Sofía", edad: 18 }
-  ];
+  Los 3 usos:
+    Eliminar   → splice(inicio, cantidad)
+    Agregar    → splice(inicio, 0, nuevo)
+    Reemplazar → splice(inicio, 1, nuevo)
+*/
 
-  console.log("Listado de usuarios:");
-  for (let i = 0; i < listaUsuarios.length; i++) {
-    console.log(`${listaUsuarios[i].nombre}, ${listaUsuarios[i].edad} años`);
-  }
+// Ejemplo 1: eliminar → sacar "Matemática" (índice 1)
+const materias = ["Lengua", "Matemática", "Historia", "Música"]
+materias.splice(1, 1)
+console.log(materias)   // ["Lengua", "Historia", "Música"]
 
-  let usuariosMayores = [];
-  for (let i = 0; i < listaUsuarios.length; i++) {
-    if (listaUsuarios[i].edad >= 21) {
-      usuariosMayores[usuariosMayores.length] = listaUsuarios[i];
-    }
-  }
-  console.log("Usuarios mayores de edad:");
-  for (let i = 0; i < usuariosMayores.length; i++) {
-    console.log(`${usuariosMayores[i].nombre}, ${usuariosMayores[i].edad} años`);
-  }
+// Ejemplo 2: agregar → meter "Inglés" en el índice 2 sin borrar nada
+materias.splice(2, 0, "Inglés")
+console.log(materias)   // ["Lengua", "Historia", "Inglés", "Música"]
 
-  let nuevoUsuario = { nombre: "Elena", edad: 25 };
-  listaUsuarios[listaUsuarios.length] = nuevoUsuario;
+// Ejemplo 3: reemplazar → cambiar "Música" (índice 3) por "Arte"
+materias.splice(3, 1, "Arte")
+console.log(materias)   // ["Lengua", "Historia", "Inglés", "Arte"]
 
-  console.log("Después de agregar a Elena:");
-  for (let i = 0; i < listaUsuarios.length; i++) {
-    console.log(`${listaUsuarios[i].nombre}, ${listaUsuarios[i].edad} años`);
-  }
+// Ejemplo 4: combinado con indexOf, cuando no sabemos el índice
+const indiceHistoria = materias.indexOf("Historia")
+materias.splice(indiceHistoria, 1, "Geografía")
+console.log(materias)   // ["Lengua", "Geografía", "Inglés", "Arte"]
 
-  // ✅ 4.5 Ejemplo: Calcular el stock total
-  const articulos = [
-    { nombre: "Notebook", stock: 12 },
-    { nombre: "Mouse", stock: 34 },
-    { nombre: "Teclado", stock: 18 }
-  ];
 
-  let stockTotal = 0;
-  for (let i = 0; i < articulos.length; i++) {
-    stockTotal = stockTotal + articulos[i].stock;
-  }
-  console.log("Stock total:", stockTotal);
+// ##########################################################
+// MÓDULO 03: RECORRER ARRAYS                        📽️ 18
+// ##########################################################
+/*
+  ITERAR = recorrer: visitar cada elemento, uno por uno, del primero al
+  último, para hacer algo con él (mostrarlo, sumarlo, compararlo...).
+  Para eso usamos los bucles de la Clase 02.
+*/
 
-  // ✅ 4.6 Ejemplo: Agrupar personas por rol
-  const personal = [
-    { nombre: "Ana", rol: "admin" },
-    { nombre: "Luis", rol: "user" },
-    { nombre: "María", rol: "admin" },
-    { nombre: "Tomás", rol: "user" }
-  ];
 
-  let personasPorRol = {};
+// ==========================================================
+// 10. EL for CLÁSICO                                📽️ 19
+// ==========================================================
+/*
+  Usamos el índice (i) como un dedo que señala cada posición:
 
-  for (let i = 0; i < personal.length; i++) {
-    let rol = personal[i].rol;
-    let nombre = personal[i].nombre;
-
-    if (!personasPorRol[rol]) {
-      personasPorRol[rol] = [];
+    for (let i = 0; i < array.length; i++) {
+      // array[i] es el elemento de esta vuelta
     }
 
-    personasPorRol[rol][personasPorRol[rol].length] = nombre;
-  }
+  - let i = 0         → empezamos en el primer índice.
+  - i < array.length  → seguimos mientras i sea un índice válido.
+                        (Es < y no <=: el último índice es length - 1.)
+  - i++               → pasamos al siguiente.
 
-  console.log("Personas agrupadas por rol:", personasPorRol);
+  ¿Cuándo usarlo? Cuando necesitamos saber la POSICIÓN, o recorrer de
+  forma especial (de atrás para adelante, de 2 en 2...).
+*/
 
-  // ✅ 4.7 Actividad: Filtrar estudiantes aprobados
-  const estudiantes = [
-    { nombre: "Lucía", nota: 8 },
-    { nombre: "Pedro", nota: 5 },
-    { nombre: "Valentina", nota: 9 },
-    { nombre: "Julián", nota: 3 }
-  ];
-
-  let estudiantesAprobados = [];
-
-  for (let i = 0; i < estudiantes.length; i++) {
-    if (estudiantes[i].nota >= 6) {
-      estudiantesAprobados[estudiantesAprobados.length] = estudiantes[i].nombre;
-    }
-  }
-
-  console.log("Estudiantes aprobados:", estudiantesAprobados);
-
-  // ✅ 4.8 Actividad: Contar tareas completas y pendientes
-  const tareasLista = [
-    { titulo: "Estudiar arrays", completa: true },
-    { titulo: "Hacer ejercicio", completa: false },
-    { titulo: "Leer un libro", completa: true },
-    { titulo: "Preparar cena", completa: false }
-  ];
-
-  let completas = 0;
-  let pendientes = 0;
-
-  for (let i = 0; i < tareasLista.length; i++) {
-    if (tareasLista[i].completa) {
-      completas++;
-    } else {
-      pendientes++;
-    }
-  }
-
-  console.log("Resumen de tareas:");
-  console.log("Completas:", completas);
-  console.log("Pendientes:", pendientes);
-
-  // ✅ 4.9 Actividad: Producto más caro
-  const catalogo = [
-    { nombre: "Zapatillas", precio: 15000 },
-    { nombre: "Campera", precio: 22000 },
-    { nombre: "Gorra", precio: 8000 }
-  ];
-
-  let masCaro = catalogo[0];
-
-  for (let i = 1; i < catalogo.length; i++) {
-    if (catalogo[i].precio > masCaro.precio) {
-      masCaro = catalogo[i];
-    }
-  }
-
-  console.log("Producto más caro:", masCaro.nombre, "($", masCaro.precio, ")");
-
-  // ✅ 4.10 Ejercicio integrador final
-  let empleados = [
-    { nombre: "Juan", edad: 28, departamento: "Ventas", salario: 50000 },
-    { nombre: "Ana", edad: 34, departamento: "Marketing", salario: 60000 },
-    { nombre: "Luis", edad: 22, departamento: "Ventas", salario: 45000 },
-    { nombre: "Marta", edad: 30, departamento: "Desarrollo", salario: 70000 }
-  ];
-
-  console.log("Lista completa de empleados:");
-  for (let i = 0; i < empleados.length; i++) {
-    console.log(`${empleados[i].nombre}, ${empleados[i].edad} años, depto: ${empleados[i].departamento}, salario: $${empleados[i].salario}`);
-  }
-
-  let empleadosVentas = [];
-  for (let i = 0; i < empleados.length; i++) {
-    if (empleados[i].departamento === "Ventas") {
-      empleadosVentas[empleadosVentas.length] = empleados[i];
-    }
-  }
-  console.log("Empleados que trabajan en Ventas:");
-  for (let i = 0; i < empleadosVentas.length; i++) {
-    console.log(`${empleadosVentas[i].nombre}, ${empleadosVentas[i].edad} años`);
-  }
-
-  let salarioTotal = 0;
-  for (let i = 0; i < empleados.length; i++) {
-    salarioTotal += empleados[i].salario;
-  }
-  console.log("Salario total de empleados: $", salarioTotal);
-
-  let empleadoMasJoven = empleados[0];
-  for (let i = 1; i < empleados.length; i++) {
-    if (empleados[i].edad < empleadoMasJoven.edad) {
-      empleadoMasJoven = empleados[i];
-    }
-  }
-  console.log("Empleado más joven:", empleadoMasJoven.nombre, empleadoMasJoven.edad, "años");
-
-  let nuevoEmpleado = { nombre: "Sofía", edad: 26, departamento: "Marketing", salario: 55000 };
-  empleados[empleados.length] = nuevoEmpleado;
-
-  console.log("Lista actualizada después de agregar nuevo empleado:");
-  for (let i = 0; i < empleados.length; i++) {
-    console.log(`${empleados[i].nombre}, ${empleados[i].edad} años, depto: ${empleados[i].departamento}, salario: $${empleados[i].salario}`);
-  }
-
-  // Ejercicios Extra
-  const productosExtra = [
-    { nombre: "Camisa", stock: 12 },
-    { nombre: "Pantalón", stock: 7 },
-    { nombre: "Zapatos", stock: 20 },
-    { nombre: "Corbata", stock: 5 }
-  ];
-
-  console.log("Lista de productos:");
-  for (let i = 0; i < productosExtra.length; i++) {
-    console.log(`${productosExtra[i].nombre}, stock: ${productosExtra[i].stock}`);
-  }
-
-  let stockTotalExtra = 0;
-  for (let i = 0; i < productosExtra.length; i++) {
-    stockTotalExtra += productosExtra[i].stock;
-  }
-  console.log("Stock total disponible:", stockTotalExtra);
-
-  console.log("Productos con stock menor a 10:");
-  for (let i = 0; i < productosExtra.length; i++) {
-    if (productosExtra[i].stock < 10) {
-      console.log(`${productosExtra[i].nombre}, stock: ${productosExtra[i].stock}`);
-    }
-  }
-
-  const estudiantesExtra = [
-    { nombre: "Sofia", nota: 7 },
-    { nombre: "Diego", nota: 5 },
-    { nombre: "Clara", nota: 8 },
-    { nombre: "Javier", nota: 6 }
-  ];
-
-  let sumaNotas = 0;
-  for (let i = 0; i < estudiantesExtra.length; i++) {
-    sumaNotas += estudiantesExtra[i].nota;
-  }
-  let promedio = sumaNotas / estudiantesExtra.length;
-  console.log("Promedio general:", promedio.toFixed(2));
-
-  console.log("Estudiantes con nota mayor al promedio:");
-  for (let i = 0; i < estudiantesExtra.length; i++) {
-    if (estudiantesExtra[i].nota > promedio) {
-      console.log(`${estudiantesExtra[i].nombre} - Nota: ${estudiantesExtra[i].nota}`);
-    }
-  }
-
-  const empleadosExtra = [
-    { nombre: "Luis", horas: 40, tarifa: 300 },
-    { nombre: "Marta", horas: 35, tarifa: 350 },
-    { nombre: "Pedro", horas: 45, tarifa: 280 }
-  ];
-
-  let pagoTotal = 0;
-  console.log("Pagos individuales:");
-  for (let i = 0; i < empleadosExtra.length; i++) {
-    let pago = empleadosExtra[i].horas * empleadosExtra[i].tarifa;
-    pagoTotal += pago;
-    console.log(`${empleadosExtra[i].nombre} - Pago: $${pago}`);
-  }
-  console.log("Total a pagar a todos los empleados: $", pagoTotal);
+// Ejemplo 1: mostrar cada elemento con su posición
+const ranking = ["Mario", "Luigi", "Peach"]
+for (let i = 0; i < ranking.length; i++) {
+  console.log("Puesto " + (i + 1) + ": " + ranking[i])
 }
 
-// Inicializar la aplicación cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', inicializarApp);
+// Ejemplo 2: sumar todos los valores
+let sumaTemperaturas = 0
+for (let i = 0; i < temperaturasSemana.length; i++) {
+  sumaTemperaturas += temperaturasSemana[i]
+}
+console.log("Promedio de la semana: " + sumaTemperaturas / temperaturasSemana.length)
+
+// Ejemplo 3: recorrer de atrás para adelante
+for (let i = ranking.length - 1; i >= 0; i--) {
+  console.log(ranking[i])   // Peach, Luigi, Mario
+}
+
+
+// ==========================================================
+// 11. for...of                                      📽️ 20
+// ==========================================================
+/*
+  La forma más simple y legible de recorrer un array. No hay índices:
+  en cada vuelta, la variable toma directamente el valor del elemento.
+
+    for (const elemento of array) {
+      // elemento es el valor de esta vuelta
+    }
+
+  Es la forma MÁS RECOMENDADA cuando solo necesitamos los valores.
+  Tip: nombrar el array en plural y la variable en singular
+  (productos → producto, alumnos → alumno).
+*/
+
+// Ejemplo 1: recorrer una lista de strings
+const ingredientes = ["harina", "huevos", "leche", "azúcar"]
+for (const ingrediente of ingredientes) {
+  console.log("Agregar " + ingrediente)
+}
+
+// Ejemplo 2: for...of + if → contar los días de calor
+let diasDeCalor = 0
+for (const temperatura of temperaturasSemana) {
+  if (temperatura >= 22) {
+    diasDeCalor++
+  }
+}
+console.log("Días de calor esta semana: " + diasDeCalor)   // 2
+
+// Ejemplo 3: for...of + document.write → la receta en la página
+document.write("<h2>11. Ingredientes para panqueques</h2>")
+for (const ingrediente of ingredientes) {
+  document.write("<p>✔ " + ingrediente + "</p>")
+}
+
+
+// ==========================================================
+// 12. ARRAYS ANIDADOS                               📽️ 21
+// ==========================================================
+/*
+  Un array puede guardar otros arrays: eso es un array anidado (o matriz,
+  si todas las filas tienen el mismo largo). Sirve para datos en forma
+  de TABLA, con filas y columnas.
+
+  Para leer un valor usamos DOS índices:
+    matriz[fila][posición]
+  Se lee de izquierda a derecha: "de la matriz, la fila X; de esa fila,
+  la posición Y". Los dos empiezan en 0.
+*/
+
+// Ejemplo 1: puntos de 3 jugadores en 3 partidas
+const puntos = [
+  [50, 80, 65],    // fila 0: Juli
+  [90, 70, 85],    // fila 1: Nico
+  [40, 95, 60]     // fila 2: Vale
+]
+console.log(puntos[1])       // [90, 70, 85] → la fila completa de Nico
+console.log(puntos[1][0])    // 90 → primera partida de Nico
+console.log(puntos[2][1])    // 95 → segunda partida de Vale
+
+// Ejemplo 2: modificar un valor
+puntos[0][2] = 100           // Juli mejoró su tercera partida
+console.log(puntos[0])       // [50, 80, 100]
+
+// Ejemplo 3: una grilla de cine (L = libre, X = ocupado)
+const sala = [
+  ["L", "X", "L"],
+  ["X", "X", "L"],
+  ["L", "L", "L"]
+]
+console.log("Butaca fila 2, asiento 3: " + sala[1][2])   // L
+
+
+// ==========================================================
+// 13. RECORRER ARRAYS ANIDADOS                      📽️ 22
+// ==========================================================
+/*
+  Un bucle DENTRO de otro:
+  - El de AFUERA recorre las filas.
+  - El de ADENTRO recorre los valores de cada fila.
+
+  Con for clásico (cuando necesitamos los índices), el límite del bucle
+  de adentro es matriz[i].length (el largo de ESA fila).
+  Con for...of (cuando solo necesitamos los valores) es más simple.
+*/
+
+// Ejemplo 1: for clásico → mostrar cada butaca con su ubicación
+for (let i = 0; i < sala.length; i++) {
+  for (let j = 0; j < sala[i].length; j++) {
+    console.log("Fila " + (i + 1) + ", asiento " + (j + 1) + ": " + sala[i][j])
+  }
+}
+
+// Ejemplo 2: for...of → contar las butacas libres
+let butacasLibres = 0
+for (const filaSala of sala) {
+  for (const butaca of filaSala) {
+    if (butaca === "L") {
+      butacasLibres++
+    }
+  }
+}
+console.log("Butacas libres: " + butacasLibres)   // 6
+
+// Ejemplo 3: for...of → total de puntos de cada jugador
+for (const puntosJugador of puntos) {
+  let totalJugador = 0
+  for (const punto of puntosJugador) {
+    totalJugador += punto
+  }
+  console.log("Total: " + totalJugador)
+}
+
+// Ejemplo con document.write: dibujar la sala en la página
+document.write("<h2>13. Sala de cine</h2>")
+for (const filaSala of sala) {
+  document.write("<p>" + filaSala.join(" ") + "</p>")
+}
+
+
+// ==========================================================
+// 14. ERRORES COMUNES CON ARRAYS ANIDADOS           📽️ 23
+// ==========================================================
+/*
+  1) Invertir los índices: puntos[2][0] (fila 2, posición 0) NO es lo
+     mismo que puntos[0][2] (fila 0, posición 2).
+  2) Usar el largo equivocado en el bucle de adentro: es matriz[i].length,
+     no matriz.length.
+  3) Pedir una fila que no existe: matriz[5] es undefined, y pedirle una
+     posición (matriz[5][0]) CORTA el programa con un error.
+*/
+
+console.log(puntos[2][0])    // 40  → fila 2 (Vale), partida 1
+console.log(puntos[0][2])    // 100 → fila 0 (Juli), partida 3
+console.log(puntos[5])       // undefined
+// console.log(puntos[5][0]) // ❌ TypeError: Cannot read properties of undefined
+
+
+// ==========================================================
+// 15. PRÁCTICA EN VIVO                              📽️ 24
+// ==========================================================
+/*
+  Un gimnasio registró cuántas personas fueron a 3 clases durante
+  5 días. Cada fila es una clase y cada posición, un día.
+
+  👉 Consignas:
+    1) Mostrar cuántas personas fueron a Yoga el día 4.
+    2) Con un bucle anidado, calcular el total de cada clase.
+    3) Desafío: ¿qué clase tuvo más gente en total?
+
+  Resultado esperado: 1) 14   2) 61, 103 y 45   3) Funcional
+*/
+
+const asistencia = [
+  [12, 10, 15, 14, 10],    // Yoga
+  [20, 18, 22, 25, 18],    // Funcional
+  [8, 9, 10, 7, 11]        // Pilates
+]
+const nombresClases = ["Yoga", "Funcional", "Pilates"]
+
+// Una solución posible (¡intentalo antes de descomentar!):
+// console.log(asistencia[0][3])   // 14
+//
+// let mayorTotal = 0
+// let claseGanadora = ""
+// for (let i = 0; i < asistencia.length; i++) {
+//   let totalClase = 0
+//   for (const personas of asistencia[i]) {
+//     totalClase += personas
+//   }
+//   console.log(nombresClases[i] + ": " + totalClase)
+//   if (totalClase > mayorTotal) {
+//     mayorTotal = totalClase
+//     claseGanadora = nombresClases[i]
+//   }
+// }
+// console.log("La clase con más gente fue " + claseGanadora)
+
+
+// ==========================================================
+// 16. TODO JUNTO: MINI SIMULADOR (PRE-ENTREGA 4)    📽️ 25
+// ==========================================================
+/*
+  Un solo array que nace, cambia, se consulta, se corrige y se lista.
+  Es la misma secuencia que pide la Pre-Entrega 4, aplicada a una
+  veterinaria con su lista de pacientes del día.
+*/
+
+// 1) La colección, con un nombre que dice qué guarda
+const pacientes = ["Firulais", "Michi", "Rocky", "Luna", "Toby"]
+
+// 2) Manipulación de extremos
+pacientes.push("Coco")                 // llega uno más al final
+pacientes.unshift("Max")               // urgencia: pasa primero
+const seFue = pacientes.pop()          // el último se fue y lo guardamos
+console.log("Se retiró sin turno: " + seFue)
+
+// 3) Búsqueda y validación (con prompt)
+const buscado = prompt("¿Qué paciente querés buscar? (ej: Rocky)")
+if (pacientes.includes(buscado)) {
+  console.log("✅ " + buscado + " está en la lista, en la posición " + pacientes.indexOf(buscado))
+} else {
+  console.log("❌ " + buscado + " no tiene turno hoy")
+}
+
+// 4) Corrección por índice con splice
+pacientes.splice(2, 1, "Michifuz")     // el nombre estaba mal anotado
+
+// 5) Reporte con una función y for...of (en consola y en la página)
+function listarPacientes(lista) {
+  console.log("--- Pacientes del día ---")
+  document.write("<h2>16. Pacientes del día 🐾</h2>")
+  for (const paciente of lista) {
+    console.log("Paciente: " + paciente)
+    document.write("<p>Paciente: " + paciente + "</p>")
+  }
+  console.log("Total: " + lista.length + " pacientes")
+  document.write("<p><strong>Total: " + lista.length + " pacientes</strong></p>")
+}
+
+listarPacientes(pacientes)

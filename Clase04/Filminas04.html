@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 04: Arrays - Coderhouse</title>
+    <!-- Coder 4.0 Core Typography: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           CODER 4.0 DESIGN SYSTEM & VARS
+           ========================================================================== */
+        :root {
+            --blanco-lienzo: #F8F2E8;
+            --negro-coder: #171717;
+            --naranja-oscuro: #260700;
+            --naranja-horizonte: #FF632B;
+            --amarillo-solar: #FE872D;
+            --rosa-energia: #FE64A3;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #dcd6cd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: var(--font-main);
+            overflow: hidden;
+        }
+
+        /* Slide Viewer (Absolute 1280x720 No-Scale-Shift) */
+        .presentation-viewport {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: var(--blanco-lienzo);
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            color: var(--negro-coder);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 50px 70px 40px 70px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) ease-in-out, visibility var(--transition-speed) ease-in-out;
+            z-index: 1;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Abstract Brand Accents: Subtly warm gradients connecting to Coder 4.0 */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255,99,43,0.06) 0%, rgba(248,242,232,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Typography & Hierarchy */
+        h1 {
+            font-size: 54px;
+            font-weight: 800;
+            color: var(--naranja-oscuro);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+
+        .slide-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--naranja-oscuro);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 2px;
+            background-color: rgba(38, 7, 0, 0.1);
+            margin-left: 15px;
+        }
+
+        p, li {
+            font-size: 17px;
+            line-height: 1.5;
+            color: #3d3430;
+            font-weight: 400;
+        }
+
+        /* Content Area Layout Wrapper */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Grid & Column Definitions */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Coder 4.0 Split Card layouts */
+        .two-column.tiled > div {
+            background-color: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(38, 7, 0, 0.08);
+            padding: 35px;
+            height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(38, 7, 0, 0.02);
+        }
+
+        .two-column.tiled h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--naranja-horizonte);
+            margin-bottom: 12px;
+        }
+
+        /* Warm Retro Photography Frame */
+        .image-wrapper {
+            border-radius: 16px;
+            height: 340px;
+            overflow: hidden;
+            width: 100%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(38, 7, 0, 0.08);
+        }
+
+        .image-wrapper img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Custom 2D Filled Icons & Tiles */
+        .tiled-content {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .tile {
+            background-color: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(38, 7, 0, 0.08);
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: 0 4px 15px rgba(38, 7, 0, 0.02);
+        }
+
+        .tile .icon-box {
+            background-color: rgba(255, 99, 43, 0.1);
+            color: var(--naranja-horizonte);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .tile h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--naranja-oscuro);
+            margin-bottom: 8px;
+        }
+
+        .tile p {
+            font-size: 14px;
+        }
+
+        /* Bullet List styling */
+        .bullet-list ul {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+        }
+
+        .bullet-list li i {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            color: var(--naranja-horizonte);
+            font-size: 16px;
+        }
+
+        /* Footer & Brand Branding Mark */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(38, 7, 0, 0.06);
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        .slide-footer .brand-logo {
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--naranja-oscuro);
+            letter-spacing: -0.5px;
+        }
+
+        .slide-footer .brand-logo span {
+            color: var(--naranja-horizonte);
+        }
+
+        .slide-footer .slide-index {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(38, 7, 0, 0.4);
+        }
+
+        /* Slide Type Banners ("Momentos de la Clase") */
+        .moment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background-color: var(--naranja-oscuro);
+            color: var(--blanco-lienzo);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .moment-badge.live {
+            background-color: var(--naranja-horizonte);
+        }
+
+        .moment-badge.bug {
+            background-color: var(--rosa-energia);
+        }
+
+        .moment-badge.tip {
+            background-color: var(--amarillo-solar);
+            color: var(--naranja-oscuro);
+        }
+
+        /* Slido Interactive layout */
+        .slido-box {
+            background-color: #ffffff;
+            border: 2px dashed var(--naranja-horizonte);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 99, 43, 0.05);
+        }
+
+        .slido-box h3 {
+            font-size: 26px;
+            color: var(--naranja-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .slido-code {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--naranja-horizonte);
+            margin: 15px 0;
+            letter-spacing: -1px;
+        }
+
+        /* Transition slide */
+        .transition-layout {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .transition-layout h2 {
+            font-size: 60px;
+            font-weight: 800;
+            color: var(--naranja-oscuro);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+
+        .transition-layout hr {
+            width: 80px;
+            height: 5px;
+            background-color: var(--naranja-horizonte);
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        /* Clean retro table */
+        .table-layout {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(38, 7, 0, 0.08);
+            box-shadow: 0 4px 15px rgba(38, 7, 0, 0.02);
+            width: 100%;
+        }
+
+        .table-layout table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-layout th, .table-layout td {
+            padding: 12px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(38, 7, 0, 0.06);
+            font-size: 14px;
+        }
+
+        .table-layout th {
+            background-color: rgba(38, 7, 0, 0.03);
+            color: var(--naranja-oscuro);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .table-layout tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Break Slide Design */
+        .break-slide {
+            background-color: var(--naranja-oscuro);
+            color: var(--blanco-lienzo);
+        }
+
+        .break-slide::before {
+            display: none;
+        }
+
+        .break-slide h2 {
+            font-size: 54px;
+            font-weight: 800;
+            color: var(--blanco-lienzo);
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+        }
+
+        .break-slide p {
+            color: rgba(248, 242, 232, 0.75);
+            font-size: 22px;
+        }
+
+        .break-logo {
+            font-size: 80px;
+            color: var(--naranja-horizonte);
+            margin-bottom: 30px;
+        }
+
+        /* Q&A / Legal section */
+        .legal-notice {
+            font-size: 10px;
+            line-height: 1.4;
+            color: rgba(38, 7, 0, 0.4);
+            text-align: justify;
+            margin-top: 20px;
+        }
+
+        /* Presentation controls toolbar */
+        .controls-toolbar {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background-color: var(--naranja-oscuro);
+            color: var(--blanco-lienzo);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .control-btn:hover {
+            background-color: var(--naranja-horizonte);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(38, 7, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dot.active {
+            background-color: var(--naranja-horizonte);
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* Code Block Container */
+        .code-block {
+            background-color: #ffffff;
+            border-left: 4px solid var(--naranja-horizonte);
+            padding: 15px 20px;
+            font-family: monospace;
+            font-size: 13px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-viewport">
+
+    <!-- SLIDE 1: Portada General -->
+    <div class="slide-container active" id="slide1">
+        <div></div>
+        <div class="transition-layout" style="margin-bottom: 30px;">
+            <span class="moment-badge">CODER 4.0 • BIENVENIDA</span>
+            <h1 style="font-size: 60px;">Arrays en JavaScript</h1>
+            <p style="font-size: 20px; color: var(--naranja-horizonte); font-weight: 600; margin-top: 10px;">
+                Clase 04: Listas de Elementos | Métodos de Arrays | Recorrer con for y for...of
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">01 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: División Módulo 01 -->
+    <div class="slide-container" id="slide2">
+        <div></div>
+        <div class="transition-layout">
+            <hr>
+            <span class="moment-badge">Módulo 01</span>
+            <h2>Arrays: Lista de Elementos</h2>
+            <p style="font-size: 20px;">Aprenderás a guardar muchos valores en una sola variable y a encontrar cada uno por su posición.</p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">02 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: ¿Qué es un Array? -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">¿Qué es un Array?</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Fundamentos</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Una estructura de datos que nos permite almacenar múltiples valores en una sola variable.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-triangle-exclamation"></i> <strong>El problema:</strong> hasta ahora cada variable guardaba un solo valor. ¿50 estudiantes? ¡50 variables! Una pesadilla de mantenimiento.</li>
+                            <li><i class="fa-solid fa-box-archive"></i> <strong>La solución:</strong> un array es como una caja con compartimentos numerados, donde cada compartimento guarda un dato.</li>
+                            <li><i class="fa-solid fa-mug-hot"></i> <strong>Ejemplo real:</strong> la lista de pedidos de una cafetería: los nuevos se anotan al final y se tachan cuando están listos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">// Se crea con corchetes [] y los elementos
+// se separan con comas</span>
+
+<span style="color: #6a737d;">// Un array de strings</span>
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Banana"</span>]
+
+<span style="color: #6a737d;">// Un array de números</span>
+const numeros = [10, 20, 30, 40]
+
+<span style="color: #6a737d;">// Un array vacío (listo para llenarse después)</span>
+const listaDeCompras = []
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">03 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Índices y .length -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Índices y la Propiedad .length</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Reglas de Oro</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Dos reglas para entender cómo JavaScript organiza los datos de un array.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-0"></i> <strong>Los índices empiezan en 0:</strong> el primer elemento no está en la posición 1, sino en la posición 0.</li>
+                            <li><i class="fa-solid fa-ruler"></i> <strong>.length:</strong> propiedad incorporada que nos dice cuántos elementos tiene el array en total.</li>
+                            <li><i class="fa-solid fa-calculator"></i> <strong>El último índice</strong> siempre es <code>length - 1</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+const peliculas = [<span style="color: #032f62;">"Batman"</span>, <span style="color: #032f62;">"Superman"</span>, <span style="color: #032f62;">"Flash"</span>]
+
+<span style="color: #6a737d;">// "Batman"   está en el índice 0
+// "Superman" está en el índice 1
+// "Flash"    está en el índice 2</span>
+
+console.log(peliculas.length) <span style="color: #6a737d;">// 3 (tipo number)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">04 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Índice vs length (#FindTheBug) -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Índice vs. Cantidad Total</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge bug"><i class="fa-solid fa-bug"></i> #FindTheBug</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Queremos mostrar la última película. ¿Por qué aparece <code>undefined</code>?
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-shuffle"></i> <strong>Error muy común:</strong> confundir el índice con el conteo total.</li>
+                            <li><i class="fa-solid fa-ban"></i> Si el array tiene 3 elementos, la posición 3 <strong>no existe</strong>: JavaScript no lanza un error, devuelve <code>undefined</code>.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Solución:</strong> el último elemento siempre está en <code>length - 1</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--rosa-energia);">
+const peliculas = [<span style="color: #032f62;">"Batman"</span>, <span style="color: #032f62;">"Superman"</span>, <span style="color: #032f62;">"Flash"</span>]
+
+console.log(peliculas[3])
+<span style="color: #6f42c1;">// undefined → la posición 3 no existe</span>
+
+<span style="color: #6a737d;">// ✅ Forma correcta</span>
+console.log(peliculas[peliculas.length - 1])
+<span style="color: #6a737d;">// "Flash"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">05 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Acceso y modificación por índice -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Los Arrays como Estantes Numerados</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Analogía</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Un array es como un estante con cajas numeradas: no hace falta vaciarlo todo, solo saber el número de la caja.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-magnifying-glass"></i> <strong>Acceso por índice:</strong> usamos los corchetes <code>[]</code> pegados al nombre de la variable para leer un valor.</li>
+                            <li><i class="fa-solid fa-pen"></i> <strong>Modificación por asignación:</strong> con el operador <code>=</code> "pisamos" el valor anterior de esa posición.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">// Leer un valor</span>
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Banana"</span>]
+console.log(frutas[0]) <span style="color: #6a737d;">// "Manzana"</span>
+console.log(frutas[1]) <span style="color: #6a737d;">// "Pera"</span>
+
+<span style="color: #6a737d;">// Sobrescribir un valor</span>
+let stock = [<span style="color: #032f62;">"Laptop"</span>, <span style="color: #032f62;">"Celular"</span>]
+stock[1] = <span style="color: #032f62;">"Tablet"</span>
+<span style="color: #6a737d;">// El "Celular" desaparece y ahora hay una "Tablet"</span>
+
+console.log(stock) <span style="color: #6a737d;">// ["Laptop", "Tablet"]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">06 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Recapitulativa Módulo 01 -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Módulo 01: Recapitulativa</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-box-archive"></i></div>
+                    <h3>Array</h3>
+                    <p>Una sola variable que guarda muchos valores, creada con corchetes <code>[]</code> y elementos separados por comas.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-0"></i></div>
+                    <h3>Índices</h3>
+                    <p>Cada elemento tiene una posición que empieza en 0. El último está en <code>length - 1</code>.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-pen"></i></div>
+                    <h3>Acceso y Modificación</h3>
+                    <p>Con <code>array[indice]</code> leemos un valor, y con <code>array[indice] = nuevoValor</code> lo reemplazamos.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">07 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: División Módulo 02 -->
+    <div class="slide-container" id="slide8">
+        <div></div>
+        <div class="transition-layout">
+            <hr>
+            <span class="moment-badge">Módulo 02</span>
+            <h2>Métodos: Agregar, Quitar y Buscar</h2>
+            <p style="font-size: 20px;">Las listas cambian mientras el programa corre. Aprende a modificarlas, buscar elementos y ordenarlas.</p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">08 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: push y pop -->
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">El Final del Array: push y pop</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Los Más Usados</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Casi siempre necesitamos que nuestras listas cambien mientras el programa corre. Estos métodos trabajan sobre el final.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-plus"></i> <strong>push():</strong> agrega uno o más elementos al final de la lista.</li>
+                            <li><i class="fa-solid fa-minus"></i> <strong>pop():</strong> elimina el último elemento del array.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+let tareas = [<span style="color: #032f62;">"Lavar ropa"</span>, <span style="color: #032f62;">"Estudiar JS"</span>]
+
+tareas.push(<span style="color: #032f62;">"Limpiar cocina"</span>)
+console.log(tareas)
+<span style="color: #6a737d;">// ["Lavar ropa", "Estudiar JS", "Limpiar cocina"]</span>
+console.log(tareas.length) <span style="color: #6a737d;">// 3</span>
+
+tareas.pop()
+console.log(tareas)
+<span style="color: #6a737d;">// ["Lavar ropa", "Estudiar JS"]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">09 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: unshift y shift -->
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">El Inicio del Array: unshift y shift</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Prioridades</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        A veces el orden de prioridad requiere insertar o quitar elementos desde el principio del array.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-right"></i> <strong>unshift():</strong> agrega al comienzo y desplaza todos los demás hacia la derecha (sus índices aumentan).</li>
+                            <li><i class="fa-solid fa-arrow-left"></i> <strong>shift():</strong> elimina el primer elemento y desplaza los demás hacia la izquierda (sus índices bajan 1).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+let fila = [<span style="color: #032f62;">"Cliente 1"</span>, <span style="color: #032f62;">"Cliente 2"</span>]
+
+fila.unshift(<span style="color: #032f62;">"Cliente VIP"</span>)
+console.log(fila)
+<span style="color: #6a737d;">// ["Cliente VIP", "Cliente 1", "Cliente 2"]</span>
+
+fila.shift()
+console.log(fila)
+<span style="color: #6a737d;">// ["Cliente 1", "Cliente 2"]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">10 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: Cuadro comparativo (Table) -->
+    <div class="slide-container" id="slide11">
+        <h2 class="slide-title">Cuadro Comparativo para Recordar</h2>
+        <div class="content-area">
+            <div class="table-layout">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>Acción</th>
+                            <th>¿Dónde?</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><code>push</code></strong></td>
+                            <td>Agregar</td>
+                            <td>Final</td>
+                            <td><code>tareas.push("Barrer")</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>unshift</code></strong></td>
+                            <td>Agregar</td>
+                            <td>Inicio</td>
+                            <td><code>fila.unshift("Cliente VIP")</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>pop</code></strong></td>
+                            <td>Quitar</td>
+                            <td>Final</td>
+                            <td><code>tareas.pop()</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong><code>shift</code></strong></td>
+                            <td>Quitar</td>
+                            <td>Inicio</td>
+                            <td><code>fila.shift()</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 20px; font-size: 17px;">
+                <i class="fa-solid fa-lightbulb" style="color: var(--amarillo-solar);"></i>
+                <strong>Tip:</strong> <code>pop()</code> y <code>shift()</code> devuelven el elemento que quitaron, así que se puede guardar en una variable: <code>const quitado = tareas.pop()</code>
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">11 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: includes e indexOf -->
+    <div class="slide-container" id="slide12">
+        <h2 class="slide-title">Buscar Elementos: includes e indexOf</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Interacción con el Array</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Antes de operar con un dato, necesitamos saber si existe y dónde está.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>includes():</strong> busca si un elemento existe y devuelve un booleano: <code>true</code> o <code>false</code>.</li>
+                            <li><i class="fa-solid fa-location-dot"></i> <strong>indexOf():</strong> busca el elemento y devuelve su número de índice, o <code>-1</code> si no existe.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Banana"</span>]
+
+<span style="color: #6a737d;">// includes: ¿está o no está?</span>
+console.log(frutas.includes(<span style="color: #032f62;">"Pera"</span>))   <span style="color: #6a737d;">// true</span>
+console.log(frutas.includes(<span style="color: #032f62;">"Kiwi"</span>))   <span style="color: #6a737d;">// false</span>
+
+<span style="color: #6a737d;">// indexOf: ¿en qué posición está?</span>
+console.log(frutas.indexOf(<span style="color: #032f62;">"Banana"</span>))  <span style="color: #6a737d;">// 2</span>
+console.log(frutas.indexOf(<span style="color: #032f62;">"Kiwi"</span>))    <span style="color: #6a737d;">// -1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">12 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: sort, reverse y join -->
+    <div class="slide-container" id="slide13">
+        <h2 class="slide-title">Ordenar y Mostrar: sort, reverse y join</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge tip"><i class="fa-solid fa-arrow-down-a-z"></i> Orden y Visualización</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Herramientas para reordenar los elementos y mostrarlos de forma más amigable.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-arrow-down-a-z"></i> <strong>sort():</strong> ordena los elementos del array de manera alfabética.</li>
+                            <li><i class="fa-solid fa-rotate-left"></i> <strong>reverse():</strong> invierte el orden original de los elementos.</li>
+                            <li><i class="fa-solid fa-link"></i> <strong>join():</strong> une todos los elementos en un solo string, con el separador que le indiquemos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+<span style="color: #6a737d;">// sort: orden alfabético</span>
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Banana"</span>]
+frutas.sort()
+console.log(frutas) <span style="color: #6a737d;">// ["Banana", "Manzana", "Pera"]</span>
+
+<span style="color: #6a737d;">// reverse: orden inverso</span>
+const verduras = [<span style="color: #032f62;">"Papa"</span>, <span style="color: #032f62;">"Zapallo"</span>, <span style="color: #032f62;">"Cebolla"</span>]
+verduras.reverse()
+console.log(verduras) <span style="color: #6a737d;">// ["Cebolla", "Zapallo", "Papa"]</span>
+
+<span style="color: #6a737d;">// join: todo en un solo string</span>
+console.log(frutas.join(<span style="color: #032f62;">" - "</span>))
+<span style="color: #6a737d;">// "Banana - Manzana - Pera"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">13 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: splice - sintaxis -->
+    <div class="slide-container" id="slide14">
+        <h2 class="slide-title">splice: Agregar, Quitar o Reemplazar</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Sintaxis Core</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Permite agregar, eliminar o reemplazar elementos en cualquier posición, modificando el array original.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-location-crosshairs"></i> <strong>inicio:</strong> la posición (índice) donde comienza el cambio.</li>
+                            <li><i class="fa-solid fa-scissors"></i> <strong>cantidad:</strong> cuántos elementos eliminar desde esa posición.</li>
+                            <li><i class="fa-solid fa-plus"></i> <strong>elemento1, elemento2...:</strong> elementos opcionales para agregar en ese lugar.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+<span style="color: #6a737d;">// Sintaxis</span>
+array.splice(inicio, cantidad, elemento1, elemento2, ...)
+
+<span style="color: #6a737d;">// Ejemplo: en el índice 1, borrar 1 elemento
+// y poner "Frutilla" en su lugar</span>
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Banana"</span>]
+frutas.splice(1, 1, <span style="color: #032f62;">"Frutilla"</span>)
+
+console.log(frutas)
+<span style="color: #6a737d;">// ["Manzana", "Frutilla", "Banana"]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">14 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: splice - los 3 usos -->
+    <div class="slide-container" id="slide15">
+        <h2 class="slide-title">Los 3 Usos de splice</h2>
+        <div class="content-area">
+            <p style="margin-bottom: 20px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                Partiendo siempre de <code>const frutas = ["Manzana", "Pera", "Banana"]</code>:
+            </p>
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-trash"></i></div>
+                    <h3>Eliminar</h3>
+                    <div class="code-block" style="margin-bottom: 12px;">frutas.splice(1, 1)</div>
+                    <p>Desde la posición 1, elimina 1 elemento ("Pera").</p>
+                    <p style="margin-top: 8px;"><code>["Manzana", "Banana"]</code></p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-plus"></i></div>
+                    <h3>Agregar</h3>
+                    <div class="code-block" style="margin-bottom: 12px;">frutas.splice(1, 0, "Frutilla")</div>
+                    <p>No elimina nada (0) y agrega "Frutilla" en la posición 1. Los demás se corren un lugar.</p>
+                    <p style="margin-top: 8px;"><code>["Manzana", "Frutilla", "Pera", "Banana"]</code></p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-right-left"></i></div>
+                    <h3>Reemplazar</h3>
+                    <div class="code-block" style="margin-bottom: 12px;">frutas.splice(1, 1, "Frutilla")</div>
+                    <p>Elimina 1 elemento en la posición 1 y pone "Frutilla" en su lugar.</p>
+                    <p style="margin-top: 8px;"><code>["Manzana", "Frutilla", "Banana"]</code></p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">15 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: Recapitulativa Módulo 02 -->
+    <div class="slide-container" id="slide16">
+        <h2 class="slide-title">Módulo 02: Recapitulativa</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-arrows-left-right"></i></div>
+                    <h3>Extremos</h3>
+                    <p><code>push</code> y <code>pop</code> trabajan sobre el final; <code>unshift</code> y <code>shift</code>, sobre el inicio.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3>Búsqueda</h3>
+                    <p><code>includes</code> dice si un elemento existe; <code>indexOf</code> dice en qué posición está (o -1).</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-arrow-down-a-z"></i></div>
+                    <h3>Orden</h3>
+                    <p><code>sort</code> ordena alfabéticamente, <code>reverse</code> invierte y <code>join</code> une todo en un string.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon-box"><i class="fa-solid fa-scissors"></i></div>
+                    <h3>splice</h3>
+                    <p>Agrega, elimina o reemplaza elementos en cualquier posición del array.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">16 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17: Break de Coder ("Recreo") -->
+    <div class="slide-container break-slide" id="slide17">
+        <div class="content-area" style="align-items: center; justify-content: center; text-align: center;">
+            <div class="break-logo"><i class="fa-solid fa-mug-hot"></i></div>
+            <h2>Break del Coder</h2>
+            <p>Andá por un cafecito o mate, ¡y en 10 minutos volvemos!</p>
+        </div>
+        <div class="slide-footer" style="border-top: 1px solid rgba(248, 242, 232, 0.2);">
+            <div class="brand-logo" style="color: var(--blanco-lienzo);">CODER<span style="color: var(--naranja-horizonte);">HOUSE</span></div>
+            <div class="slide-index" style="color: rgba(248, 242, 232, 0.4);">17 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18: División Módulo 03 -->
+    <div class="slide-container" id="slide18">
+        <div></div>
+        <div class="transition-layout">
+            <hr>
+            <span class="moment-badge">Módulo 03</span>
+            <h2>Recorrer Arrays con for y for...of</h2>
+            <p style="font-size: 20px;">Descubre cómo los bucles nos permiten trabajar con cada elemento de una lista, sin importar cuántos sean.</p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">18 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 19: for clásico -->
+    <div class="slide-container" id="slide19">
+        <h2 class="slide-title">Iterar con el for Clásico: Control Total</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">¿Qué es Iterar?</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Iterar es "recorrer": visitar cada elemento, uno por uno, del primero al último, para hacer algo con él.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-play"></i> <strong>let i = 0:</strong> empezamos en el índice 0, el primer elemento.</li>
+                            <li><i class="fa-solid fa-ruler"></i> <strong>i &lt; frutas.length:</strong> sigue mientras <code>i</code> sea menor que el total de elementos.</li>
+                            <li><i class="fa-solid fa-forward-step"></i> <strong>i++:</strong> después de cada vuelta, pasamos al siguiente elemento.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Uva"</span>]
+
+for (let i = 0; i &lt; frutas.length; i++) {
+  console.log(<span style="color: #032f62;">"Posición "</span> + i + <span style="color: #032f62;">": "</span> + frutas[i])
+}
+
+<span style="color: #6a737d;">// Posición 0: Manzana
+// Posición 1: Pera
+// Posición 2: Uva</span>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 15px;"><strong>¿Cuándo usarlo?</strong> Cuando necesitas saber en qué posición estás, o recorrer de forma especial (por ejemplo, de dos en dos).</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">19 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 20: for...of -->
+    <div class="slide-container" id="slide20">
+        <h2 class="slide-title">for...of: Simplicidad y Legibilidad</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge tip"><i class="fa-solid fa-star"></i> ES6 • Recomendado</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        La forma más sencilla de leer todos los elementos: no hay índices, JavaScript te entrega el valor directamente.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-hand-holding"></i> En cada vuelta, la variable (<code>fruta</code>) toma el valor del siguiente elemento.</li>
+                            <li><i class="fa-solid fa-broom"></i> Más orden y prolijidad que el <code>for</code> clásico con <code>length</code>: es el método más recomendado para recorrer arrays.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+const frutas = [<span style="color: #032f62;">"Manzana"</span>, <span style="color: #032f62;">"Pera"</span>, <span style="color: #032f62;">"Uva"</span>]
+
+for (const fruta of frutas) {
+  console.log(<span style="color: #032f62;">"Hoy comeré: "</span> + fruta)
+}
+
+<span style="color: #6a737d;">// Hoy comeré: Manzana
+// Hoy comeré: Pera
+// Hoy comeré: Uva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">20 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 21: Arrays anidados -->
+    <div class="slide-container" id="slide21">
+        <h2 class="slide-title">Arrays Anidados: Arrays dentro de Arrays</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Filas y Columnas</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Un array puede guardar otros arrays. Es muy útil para representar datos en forma de tabla (una matriz).
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-table-cells"></i> <strong>Dos índices:</strong> el primero elige la fila (el array de adentro) y el segundo, la posición dentro de esa fila.</li>
+                            <li><i class="fa-solid fa-arrow-right-long"></i> <strong>Truco:</strong> leé de izquierda a derecha. <code>notas[1][2]</code> es "de notas, la fila 1; de esa fila, la posición 2".</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+const notas = [
+  [8, 7, 9],    <span style="color: #6a737d;">// fila 0: Ana</span>
+  [6, 5, 7],    <span style="color: #6a737d;">// fila 1: Bruno</span>
+  [10, 9, 8]    <span style="color: #6a737d;">// fila 2: Carla</span>
+]
+
+console.log(notas[1])     <span style="color: #6a737d;">// [6, 5, 7] → la fila de Bruno</span>
+console.log(notas[1][2])  <span style="color: #6a737d;">// 7 → tercera nota de Bruno</span>
+console.log(notas[2][0])  <span style="color: #6a737d;">// 10 → primera nota de Carla</span>
+
+<span style="color: #6a737d;">// Modificar funciona igual</span>
+notas[0][1] = 8
+console.log(notas[0])     <span style="color: #6a737d;">// [8, 8, 9]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">21 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 22: Recorrer arrays anidados -->
+    <div class="slide-container" id="slide22">
+        <h2 class="slide-title">Recorrer Todo: Un Bucle dentro de Otro</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge">Bucles Anidados</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        El bucle de afuera recorre las filas y el de adentro recorre los valores de cada fila.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-hashtag"></i> <strong>Con for clásico:</strong> cuando necesitas los índices. El límite de adentro es <code>notas[i].length</code>, no <code>notas.length</code>.</li>
+                            <li><i class="fa-solid fa-list"></i> <strong>Con for...of:</strong> cuando solo necesitas los valores, como para calcular el promedio de cada estudiante.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--amarillo-solar);">
+<span style="color: #6a737d;">// Con for clásico</span>
+for (let i = 0; i &lt; notas.length; i++) {
+  for (let j = 0; j &lt; notas[i].length; j++) {
+    console.log(<span style="color: #032f62;">"Fila "</span> + i + <span style="color: #032f62;">": "</span> + notas[i][j])
+  }
+}
+
+<span style="color: #6a737d;">// Con for...of: promedio de cada estudiante</span>
+for (const notasEstudiante of notas) {
+  let suma = 0
+  for (const nota of notasEstudiante) {
+    suma = suma + nota
+  }
+  console.log(<span style="color: #032f62;">"Promedio: "</span> + suma / notasEstudiante.length)
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">22 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 23: Errores comunes con arrays anidados (#FindTheBug) -->
+    <div class="slide-container" id="slide23">
+        <h2 class="slide-title">Errores Comunes con Arrays Anidados</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge bug"><i class="fa-solid fa-bug"></i> #FindTheBug</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Las tres líneas tienen un problema distinto. ¿Cuál es cada uno?
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-shuffle"></i> <strong>Invertir los índices:</strong> <code>notas[2][0]</code> (fila 2, posición 0) no es lo mismo que <code>notas[0][2]</code>.</li>
+                            <li><i class="fa-solid fa-ruler"></i> <strong>Largo equivocado:</strong> en el bucle de adentro el límite es <code>notas[i].length</code>.</li>
+                            <li><i class="fa-solid fa-ban"></i> <strong>Fila inexistente:</strong> <code>notas[5]</code> es <code>undefined</code>, y pedirle una posición corta el programa con un error.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--rosa-energia);">
+<span style="color: #6a737d;">// 1) Queríamos la primera nota de Carla</span>
+console.log(notas[0][2])  <span style="color: #6f42c1;">// 9 → es la de Ana</span>
+
+<span style="color: #6a737d;">// 2) Límite equivocado en el bucle de adentro</span>
+for (let j = 0; j &lt; notas.length; j++) { ... }
+
+<span style="color: #6a737d;">// 3) Pedir una fila que no existe</span>
+console.log(notas[5][0])
+<span style="color: #6f42c1;">// TypeError: Cannot read properties
+// of undefined</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">23 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 24: Pruébalo tú: ventas por sucursal (Live) -->
+    <div class="slide-container" id="slide24">
+        <h2 class="slide-title">Pruébalo Tú: Ventas por Sucursal</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <span class="moment-badge live"><i class="fa-solid fa-laptop-code"></i> Live Coding</span>
+                    <p style="margin-bottom: 15px; font-weight: 600; font-size: 19px; color: var(--naranja-oscuro);">
+                        Una tienda tiene 3 sucursales y registró sus ventas durante 4 semanas. Cada fila es una sucursal y cada posición, una semana.
+                    </p>
+                    <div class="bullet-list">
+                        <ul>
+                            <li><i class="fa-solid fa-1"></i> Mostrá las ventas de la sucursal 2 en la semana 3. <em>(Cuidado: la sucursal 2 es la fila de índice 1.)</em></li>
+                            <li><i class="fa-solid fa-2"></i> Con un bucle anidado, calculá y mostrá el total de cada sucursal.</li>
+                            <li><i class="fa-solid fa-trophy"></i> <strong>Desafío:</strong> calculá el total general de las 3 sucursales.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-block" style="border-left-color: var(--naranja-horizonte);">
+const ventas = [
+  [120, 150, 90, 200],   <span style="color: #6a737d;">// sucursal 1</span>
+  [80, 60, 110, 95],     <span style="color: #6a737d;">// sucursal 2</span>
+  [200, 180, 220, 210]   <span style="color: #6a737d;">// sucursal 3</span>
+]
+
+<span style="color: #6a737d;">// Resultado esperado:
+// Punto 1  → 110
+// Punto 2  → 560, 345 y 810
+// Desafío  → 1715</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">24 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 25: Pre-Entrega 4 -->
+    <div class="slide-container" id="slide25">
+        <h2 class="slide-title">Pre-Entrega 4</h2>
+        <div class="content-area">
+            <div class="slido-box">
+                <span class="moment-badge live"><i class="fa-solid fa-laptop-code"></i> Actividad Integradora</span>
+                <h3>Uso e Interacción con Arrays</h3>
+                <p>Sumá un array a tu simulador (el mismo <code>main.js</code> de siempre), junto a los ciclos y las funciones que ya tenías.</p>
+                <div class="slido-code" style="font-size: 17px; font-weight: 700; text-align: left; letter-spacing: normal;">
+                    ✓ Un array con nombre semántico, inicializado con al menos 5 elementos<br>
+                    ✓ Al menos 2 métodos de extremos (push, unshift, pop o shift), mostrando el elemento eliminado<br>
+                    ✓ Un valor de búsqueda validado con <code>includes</code> y su posición con <code>indexOf</code><br>
+                    ✓ Un <code>splice</code> que reemplace el elemento de un índice concreto<br>
+                    ✓ Una función con <code>for...of</code> que liste los elementos con formato claro
+                </div>
+                <p style="font-weight: 600; color: var(--naranja-oscuro);">Entregable: link del repositorio de GitHub en modo público.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">25 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 26: Consolidación de Conceptos (Table) -->
+    <div class="slide-container" id="slide26">
+        <h2 class="slide-title">Consolidación de Conceptos</h2>
+        <div class="content-area">
+            <div class="table-layout">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Módulo</th>
+                            <th>Tema Principal</th>
+                            <th>Herramienta o Técnica Clave</th>
+                            <th>Meta Pedagógica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Módulo 1</strong></td>
+                            <td>Arrays: Lista de Elementos</td>
+                            <td>[ ], índices &amp; .length</td>
+                            <td>Guardar muchos valores en una sola variable y acceder a cada uno por su posición.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 2</strong></td>
+                            <td>Métodos de Arrays</td>
+                            <td>push, pop, unshift, shift, includes, indexOf, sort, reverse, join &amp; splice</td>
+                            <td>Modificar, buscar y ordenar los elementos de una lista dinámica.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 3</strong></td>
+                            <td>Recorrer Arrays</td>
+                            <td>for, for...of &amp; arrays anidados</td>
+                            <td>Automatizar tareas sobre cada elemento de una colección.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Evaluación</strong></td>
+                            <td>Pre-Entrega 4: Arrays en el simulador</td>
+                            <td>Repositorio de GitHub público</td>
+                            <td>Integrar un array con funciones, ciclos y condicionales en un simulador con sentido.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">26 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 27: ¿Dudas? ¿Consultas? -->
+    <div class="slide-container" id="slide27">
+        <div class="content-area" style="align-items: center; justify-content: center; text-align: center;">
+            <div style="display: flex; gap: 25px; align-items: flex-end; justify-content: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-circle-question" style="font-size: 50px; color: var(--amarillo-solar);"></i>
+                <i class="fa-solid fa-circle-question" style="font-size: 90px; color: var(--naranja-horizonte);"></i>
+                <i class="fa-solid fa-circle-question" style="font-size: 60px; color: var(--rosa-energia);"></i>
+            </div>
+            <h1 style="font-size: 64px;">¿Dudas? ¿Consultas?</h1>
+            <p style="font-size: 22px; color: var(--naranja-horizonte); font-weight: 600; margin-top: 10px;">
+                Este es el momento de preguntar todo lo que necesites
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">27 / 28</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 28: Q&A / Legal Disclaimer -->
+    <div class="slide-container" id="slide28" style="background-color: var(--blanco-lienzo);">
+        <div class="content-area" style="justify-content: center;">
+            <h1 style="color: var(--naranja-oscuro); font-size: 60px; font-weight: 800; letter-spacing: -2px;">¡Muchas gracias!</h1>
+            <p style="font-size: 20px; color: var(--naranja-horizonte); font-weight: 600; margin-top: 5px;">Clase 04: Arrays en JavaScript</p>
+
+            <p class="legal-notice">
+                La información contenida en este documento es altamente sensible y de carácter educativo para los participantes inscriptos en Coderhouse. Queda estrictamente prohibida la reproducción, duplicación o revelación total o parcial del contenido pedagógico sin previa autorización escrita de Coderhouse. Copyright © 2026 Coderhouse. Todos los derechos reservados.
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div class="brand-logo">CODER<span>HOUSE</span></div>
+            <div class="slide-index">28 / 28</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Presentation navigation controls toolbar -->
+<div class="controls-toolbar">
+    <button class="control-btn" id="prev-slide"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+    <div class="slide-dots" id="slide-dots"></div>
+    <button class="control-btn" id="next-slide">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+
+<script>
+    // Slider Presentation Logic
+    const slides = document.querySelectorAll('.slide-container');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    const dotsContainer = document.getElementById('slide-dots');
+
+    let currentSlideIndex = 0;
+
+    // Create Navigation Indicators Dynamically
+    slides.forEach((slide, idx) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (idx === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+            goToSlide(idx);
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateControls() {
+        dots.forEach((dot, idx) => {
+            if (idx === currentSlideIndex) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function goToSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+
+        slides[currentSlideIndex].classList.remove('active');
+        currentSlideIndex = index;
+        slides[currentSlideIndex].classList.add('active');
+
+        updateControls();
+    }
+
+    // Keyboard Navigation Handlers
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            goToSlide(currentSlideIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+            goToSlide(currentSlideIndex - 1);
+        }
+    });
+
+    // Button Click Event Listeners
+    prevBtn.addEventListener('click', () => {
+        goToSlide(currentSlideIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        goToSlide(currentSlideIndex + 1);
+    });
+</script>
+
+</body>
+</html>
