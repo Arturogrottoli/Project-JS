@@ -211,7 +211,7 @@ Dos momentos clave de toda función:
 1) Definirla: le decimos a JavaScript qué tiene que hacer. Acá todavía NO
    se ejecuta nada.
 2) Llamarla (o "invocarla"): escribimos su nombre seguido de paréntesis,
-   por ejemplo anunciarRecreo(). Recién ahí se ejecuta el código de adentro.
+   por ejemplo holaMundo(). Recién ahí se ejecuta el código de adentro.
    Si escribimos el nombre sin paréntesis, no se ejecuta.
 
 Ya veníamos usando funciones sin saberlo: console.log(), prompt(),
@@ -219,19 +219,19 @@ alert() y parseFloat() son funciones que ya trae JavaScript. Ahora vamos a
 aprender a crear las nuestras.
 */
 
-// Ejemplo básico: cómo se define y cómo se llama una función
-function anunciarRecreo() {
-  alert("¡Es hora del recreo!");
+// Ejemplo básico: el clásico "Hola Mundo" dentro de una función
+function holaMundo() {
+  console.log("¡Hola Mundo!");
 }
 
 // Para que el código de la función se ejecute, hay que "llamarla"
-anunciarRecreo();
+holaMundo();
 
-// Ejemplo básico matemático: la misma idea, con una cuenta simple
-function mostrarResta() {
-  console.log(10 - 4);
+// Ejemplo básico matemático: la misma idea, con una suma simple
+function mostrarSuma() {
+  console.log(5 + 3);
 }
-mostrarResta();
+mostrarSuma(); // 8
 
 // ==========================================
 // DECLARACIÓN Y EXPRESIÓN DE FUNCIONES
@@ -262,17 +262,21 @@ Partes de una declaración de función:
     // cuerpo: las instrucciones que se ejecutan al llamarla
   }
 - function: palabra reservada que le avisa a JavaScript que viene una función.
-- Nombre: conviene que sea un verbo que describa lo que hace (darBienvenida,
+- Nombre: conviene que sea un verbo que describa lo que hace (mostrarPrecioConIva,
   calcularTotal, mostrarResultado) y se escribe en camelCase, igual que las
   variables.
 - Paréntesis (): adentro van los parámetros (los datos que recibe). Si no
   recibe ninguno, igual se escriben vacíos.
 - Llaves {}: delimitan el cuerpo de la función.
 */
-function darBienvenida(alumno) {
-  console.log("¡Bienvenido/a al curso, " + alumno + "!");
+// Ejemplo: mostrar el precio de un producto con el IVA (21%) incluido.
+// La escribimos una vez y la usamos con todos los precios que queramos.
+function mostrarPrecioConIva(precio) {
+  const precioConIva = precio * 1.21;
+  console.log("Precio sin IVA: $" + precio + " → con IVA: $" + precioConIva);
 }
-darBienvenida("Martina");
+mostrarPrecioConIva(1000); // Precio sin IVA: $1000 → con IVA: $1210
+mostrarPrecioConIva(2500); // Precio sin IVA: $2500 → con IVA: $3025
 
 /*
 Características principales de la declaración de función:
@@ -288,15 +292,16 @@ Características principales de la declaración de función:
 // 3) Expresión de función (funciones como valores)
 // En JavaScript las funciones son "ciudadanos de primera clase": se pueden
 // asignar a una variable como cualquier otro valor.
-const desearSuerte = function (alumno) {
-  console.log("¡Suerte en el examen, " + alumno + "!");
+// Ejemplo: calcular la propina (10%) de la cuenta en un restaurante.
+const mostrarPropina = function (cuenta) {
+  console.log("Propina sugerida: $" + cuenta * 0.1);
 };
-desearSuerte("Martina");
+mostrarPropina(20000); // Propina sugerida: $2000
 
 /*
 Características principales de la expresión de función:
 - Pueden ser anónimas: la función después del "=" no tiene nombre propio,
-  se la conoce por el nombre de la variable (desearSuerte).
+  se la conoce por el nombre de la variable (mostrarPropina).
 - No tienen hoisting de la misma manera: no se puede llamar a esta función
   antes de la línea donde fue definida.
 - Llevan punto y coma al final (después de la llave de cierre), porque en
@@ -311,13 +316,41 @@ y ser consistentes dentro del mismo proyecto.
 
 // 4) El concepto de Hoisting: el "truco de magia" de JavaScript
 /*
-Antes de ejecutar el código línea por línea, JavaScript hace una "primera
-pasada" por el archivo y registra todas las declaraciones de función.
-Por eso, cuando llega el momento de ejecutar, ya las conoce aunque estén
-escritas más abajo.
-Con las funciones expresadas eso no pasa: la variable (const) existe, pero
-no tiene la función guardada hasta que se ejecuta la línea de la
-asignación. Si la llamamos antes, da error.
+"Hoisting" significa "elevación". Es un comportamiento de JavaScript que
+explica por qué algunas funciones se pueden usar ANTES de la línea donde
+están escritas, y otras no.
+
+¿Qué pasa por detrás?
+JavaScript no ejecuta el archivo de una sola vez. Lo hace en 2 pasos:
+  1) Primera pasada (preparación): lee todo el archivo SIN ejecutar nada
+     y va anotando lo que se declara. Las declaraciones de función
+     (function nombre() {...}) se registran COMPLETAS: nombre + código.
+  2) Segunda pasada (ejecución): recién ahora corre el código línea por
+     línea, de arriba hacia abajo.
+Como en el paso 1 ya anotó las funciones declaradas, en el paso 2 las
+conoce aunque estén escritas más abajo. Es como si JavaScript las
+"subiera" (las elevara) al principio del archivo: de ahí el nombre.
+
+Una analogía: es como el índice de un libro. Antes de leer, JavaScript
+arma un índice con todas las funciones declaradas; entonces, si en la
+página 1 le pedimos una que está en la página 50, ya sabe dónde
+encontrarla.
+
+¿Y con las funciones expresadas (const nombre = function...)?
+Ahí la función es un VALOR que se guarda en una variable, y ese valor
+recién se asigna cuando la ejecución llega a esa línea. JavaScript sabe
+que la variable existe, pero todavía está "vacía" (sin inicializar):
+si la llamamos antes, da error. Lo mismo pasa con las funciones flecha.
+
+Resumen:
+  - function nombre() {...}          → se puede llamar antes ✅
+  - const nombre = function () {...} → solo después de definirla ❌
+  - const nombre = () => {...}       → solo después de definirla ❌
+
+Buena práctica: aunque el hoisting lo permita, conviene SIEMPRE definir
+las funciones antes de usarlas. El código se lee de arriba hacia abajo y
+así es más fácil de entender para cualquiera (incluso para nosotros en
+unas semanas).
 */
 
 // Función declarada: se puede llamar ANTES de que aparezca escrita en el archivo
@@ -330,6 +363,9 @@ function avisarHorario() {
 
 // Función expresada: NO se puede llamar antes de ser definida
 // prepararMate(); // ❌ Error: "Cannot access 'prepararMate' before initialization"
+// El mensaje lo dice clarito: "no se puede acceder a prepararMate antes de
+// inicializarla", o sea, antes de que la línea del const le guarde la función.
+// 👉 Descomentá la línea de arriba para ver el error en la consola.
 const prepararMate = function () {
   console.log("Preparando el mate...");
 };
