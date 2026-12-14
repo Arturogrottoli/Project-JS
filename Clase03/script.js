@@ -381,9 +381,12 @@ con el resto del programa. Ahora vamos a aprender a enviarles datos y a
 recibir respuestas de ellas.
 
 1) Parámetros y argumentos: el "input"
-Imaginá una cafetera. La cafetera tiene una ranura (parámetro) donde esperás
-granos de café. El café real que depositás hoy (argumento) es lo que
-determina el sabor.
+Imaginá que llamás a una pizzería. El que atiende tiene una comanda con
+un espacio en blanco que dice "Gusto: ______". Ese espacio es el
+PARÁMETRO: la pizzería sabe que siempre le van a decir un gusto, pero no
+cuál. Cuando vos decís "muzzarella", eso es el ARGUMENTO: el dato real
+que llena el espacio en ese pedido. El cocinero hace siempre lo mismo
+(la misma función), pero la pizza que sale depende de lo que pediste.
 - Parámetros: son las variables que definimos en la declaración de la
   función. Son como "huecos" o etiquetas.
 - Argumentos: son los valores reales que le pasamos a la función cuando la
@@ -458,22 +461,32 @@ console.log(resultadoTriple);
 console.log(triplicar(4) + 1); // 13 (es lo mismo que 12 + 1)
 
 // Ejemplo B: devolver un texto
-function armarSaludo(nombre) {
-  return "¡Hola, " + nombre + "! Bienvenido/a a la pizzería";
+// Recibe un nombre y un apellido, y devuelve los dos juntos.
+function armarNombreCompleto(nombre, apellido) {
+  return nombre + " " + apellido;
 }
 
-const saludoCliente = armarSaludo("Valentina");
-console.log(saludoCliente); // ¡Hola, Valentina! Bienvenido/a a la pizzería
+const nombreCompleto = armarNombreCompleto("Lionel", "Messi");
+console.log(nombreCompleto); // Lionel Messi
 
-// Ejemplo C: devolver un booleano (true / false) y usarlo en un if
-function alcanzaParaPizza(plata, precioPizza) {
-  return plata >= precioPizza; // la comparación ya da true o false
+// Como lo devuelve, lo podemos seguir usando en otro texto:
+console.log("El 10 de la Selección es " + nombreCompleto); // El 10 de la Selección es Lionel Messi
+
+// Ejemplo C: devolver un booleano (true / false)
+// La comparación edad >= 18 ya da true o false, así que la devolvemos directo.
+function esMayorDeEdad(edad) {
+  return edad >= 18;
 }
 
-if (alcanzaParaPizza(10000, 8500)) {
-  console.log("¡Alcanza! Pedimos la pizza");
+console.log(esMayorDeEdad(25)); // true
+console.log(esMayorDeEdad(15)); // false
+
+// Y como devuelve true o false, la podemos usar como condición de un if:
+const edadCliente = 20;
+if (esMayorDeEdad(edadCliente)) {
+  console.log("Puede comprar la entrada");
 } else {
-  console.log("No alcanza, mejor otro día");
+  console.log("Necesita venir con un adulto");
 }
 
 // Ejemplo D: usar lo que devuelve una función como argumento de otra
@@ -552,6 +565,21 @@ Reglas de la sintaxis corta:
 
 const multiplicar = (a, b) => a * b;
 console.log(multiplicar(4, 3)); // Salida: 12
+
+// Con UN solo parámetro: los paréntesis son opcionales
+const calcularIva = precio => precio * 0.21;
+console.log(calcularIva(1000)); // 210
+
+// SIN parámetros: los paréntesis vacíos son obligatorios
+const obtenerSaludo = () => "¡Buenas noches, comisión!";
+console.log(obtenerSaludo()); // ¡Buenas noches, comisión!
+
+// Con VARIAS líneas: van las llaves y el return se escribe a mano
+const calcularPromedio = (nota1, nota2) => {
+  const suma = nota1 + nota2;
+  return suma / 2;
+};
+console.log(calcularPromedio(7, 9)); // 8
 
 // ==========================================
 // 3.2 CREACIÓN Y USO DE FUNCIONES (EJEMPLOS)
@@ -657,6 +685,34 @@ function mostrarSaludoTienda() {
 }
 mostrarSaludoTienda(); // Bienvenido a Mi Tienda Online
 
+// Una variable global no solo se puede LEER desde las funciones: si es
+// let, también se puede MODIFICAR. Y ese cambio se "traslada" a todo el
+// programa: todos ven el valor nuevo.
+let stockRemeras = 10; // global
+
+function venderRemera() {
+  stockRemeras = stockRemeras - 1; // modifica la variable GLOBAL
+  console.log("Vendí una remera. Quedan: " + stockRemeras);
+}
+
+function mostrarStock() {
+  console.log("Stock actual de remeras: " + stockRemeras);
+}
+
+venderRemera(); // Vendí una remera. Quedan: 9
+venderRemera(); // Vendí una remera. Quedan: 8
+mostrarStock(); // Stock actual de remeras: 8 → otra función ya ve el cambio
+console.log("Desde afuera: " + stockRemeras); // Desde afuera: 8 → y desde afuera también
+
+// ⚠️ El problema: cualquier función puede cambiarla, incluso por error.
+function cargarStockDePrueba() {
+  stockRemeras = 0; // alguien la "pisó" para hacer una prueba...
+}
+cargarStockDePrueba();
+venderRemera(); // Vendí una remera. Quedan: -1 😱 ¡stock negativo!
+// En un archivo con cientos de líneas, encontrar QUIÉN cambió la variable
+// es muy difícil. Por eso hay que usar las globales con cuidado.
+
 /*
 El peligro de los globales: tener demasiadas variables globales es una mala
 práctica ("contaminación del scope global") porque:
@@ -683,6 +739,28 @@ function calcularDescuento(precio) {
 }
 console.log(calcularDescuento(200)); // 30
 // console.log(descuento); // ❌ ERROR: Uncaught ReferenceError: descuento is not defined
+
+// Comparación con el ejemplo de las remeras, pero ahora con una variable LOCAL.
+function venderGorra() {
+  let stockGorras = 10; // local: se crea de nuevo CADA VEZ que se llama
+  stockGorras = stockGorras - 1;
+  console.log("Vendí una gorra. Quedan: " + stockGorras);
+}
+
+venderGorra(); // Vendí una gorra. Quedan: 9
+venderGorra(); // Vendí una gorra. Quedan: 9 → ¡otra vez 9! arranca de 10 en cada llamada
+// console.log(stockGorras); // ❌ ERROR: ReferenceError: stockGorras is not defined
+// 👉 Descomentá la línea de arriba para ver el error: desde afuera no existe.
+
+/*
+Resumen de la comparación:
+                         GLOBAL (stockRemeras)     LOCAL (stockGorras)
+  ¿Dónde se declara?     afuera de todo            adentro de la función
+  ¿Quién la puede usar?  todo el programa          solo esa función
+  ¿Guarda los cambios?   sí, se acumulan           no, se reinicia en cada llamada
+  ¿Desde afuera?         se ve el valor nuevo      ReferenceError
+  ¿Riesgo?               otra función la pisa      ninguna otra la puede tocar
+*/
 
 // 4) Scope de bloque: el poder de let y const
 // Un bloque es cualquier cosa rodeada por llaves {}, como un if, un for o
