@@ -60,11 +60,24 @@ Cómo funciona paso a paso:
    y "Sábado" no es igual a "sábado".
 3) Cuando encuentra un case que coincide, ejecuta el código que está
    debajo de él.
-4) break: corta el switch y sale. Si nos olvidamos el break, JavaScript
-   sigue ejecutando el código de los case siguientes aunque no coincidan
-   (esto se llama "fall-through" o "caída").
-5) default: es como el "else" del if. Se ejecuta si ningún case coincidió.
-   Es opcional, pero es buena práctica ponerlo.
+4) break: significa "cortar". Le dice a JavaScript: "ya terminé con este
+   caso, salí del switch". La ejecución sigue en la primera línea que está
+   DESPUÉS de la llave de cierre } del switch.
+   ¿Por qué hace falta? Porque el switch funciona como un tobogán: una vez
+   que encuentra el case que coincide, "entra" ahí y sigue bajando línea
+   por línea. Si no hay un break que lo frene, ejecuta TAMBIÉN el código de
+   los case de abajo, ¡aunque no coincidan! (esto se llama "fall-through"
+   o "caída"). Por eso, como regla: cada case termina con su break.
+   La excepción a propósito: varios case seguidos SIN código en el medio,
+   para que compartan el mismo resultado (como sábado y domingo abajo).
+5) default: significa "por defecto" o "en cualquier otro caso". Es el
+   plan B: se ejecuta cuando el valor NO coincidió con ningún case.
+   - Es como el "else" del if, y tampoco lleva valor al lado.
+   - Es opcional, pero es buena práctica ponerlo: así el programa siempre
+     responde algo, incluso si llega un valor inesperado (un error de
+     tipeo, una mayúscula, un dato que no contemplamos).
+   - Va al final, por eso no necesita break: después de él ya no hay nada
+     más que ejecutar.
 
 Así se vería lo mismo escrito con if/else if:
   if (diaSemana === "sábado" || diaSemana === "domingo") { ... }
@@ -86,13 +99,38 @@ switch (diaSemana) {
     console.log("Ya pasamos la mitad de la semana");
     break;
 
-  // Si diaSemana no es ninguno de los anteriores (lunes, martes, jueves,
-  // viernes o cualquier otro texto), se ejecuta el default.
+  // default = "en cualquier otro caso". Si diaSemana no coincidió con
+  // ninguno de los case de arriba (lunes, martes, jueves, viernes, o
+  // cualquier otro texto, incluso "Sábado" con mayúscula), se ejecuta esto.
+  // No lleva break porque es el último: después ya termina el switch.
   default:
     console.log("Es un día de semana");
 }
 // Probá cambiar diaSemana por "domingo", "lunes" o "Sábado" (con mayúscula)
 // y fijate qué se imprime en cada caso.
+
+// ¿Qué pasa si nos OLVIDAMOS un break? Mirá este semáforo:
+const colorSemaforo = "amarillo";
+
+switch (colorSemaforo) {
+  case "verde":
+    console.log("Avanzá");
+    break;
+  case "amarillo":
+    console.log("Precaución");
+    // ❌ ¡Falta el break acá!
+  case "rojo":
+    console.log("Frená");
+    break;
+  default:
+    console.log("Semáforo descompuesto");
+}
+// Se imprime:
+//   Precaución
+//   Frená        ← ¡esto no debería salir! "Cayó" al case de abajo
+// 👉 Agregá el break que falta y volvé a probar: ahora solo sale "Precaución".
+// 👉 Probá también con colorSemaforo = "azul": como no coincide con ningún
+//    case, se ejecuta el default.
 
 
 // Repaso 3: bucle for
@@ -111,6 +149,56 @@ Cada repetición del bloque se llama "iteración".
 // Ejemplo: la tabla del 5. La variable i arranca en 1, se repite mientras
 // sea menor o igual a 10, y en cada vuelta aumenta en 1 (i++).
 console.log("Tabla del 5:");
+
+/*
+Ojo con las comillas de abajo: no son " ni ', son BACKTICKS ` (comillas
+invertidas). Un texto escrito entre backticks se llama "template literal"
+(plantilla de texto) y nos deja meter variables y cuentas DENTRO del texto
+con ${ }.
+
+Comparalo con la concatenación con + que veníamos usando:
+  "5 x " + i + " = " + (5 * i)    → muchas comillas y signos +, fácil de equivocarse
+  `5 x ${i} = ${5 * i}`           → se lee igual a como va a quedar el resultado
+
+- Todo lo que está entre ${ } se calcula y se reemplaza por su valor.
+  Si i vale 3, `5 x ${i} = ${5 * i}` queda "5 x 3 = 15".
+- Adentro de ${ } puede ir una variable o una cuenta.
+- Con comillas normales NO funciona: "5 x ${i}" imprime literalmente ${i}.
+
+¿Para qué los usamos? ¿Cuándo conviene ponerlos?
+Cada vez que tenemos que ARMAR un texto mezclando partes fijas con datos
+que cambian (variables, resultados de cuentas). Por ejemplo, un mensaje
+con el nombre del usuario, un precio calculado, un resultado del for...
+Las ventajas frente a la concatenación con +:
+  1) Es más fácil de leer: el texto se ve tal cual va a salir.
+  2) Es más difícil equivocarse: no hay que abrir y cerrar comillas
+     a cada rato ni acordarse de los espacios antes y después de cada +.
+  3) Las cuentas se hacen directo adentro de ${ }, sin paréntesis extra.
+     Ojo: con + y sin paréntesis, "Total: " + 2 + 3 da "Total: 23",
+     porque junta los textos en vez de sumar. Con `Total: ${2 + 3}` da
+     "Total: 5".
+  4) Permiten escribir textos de VARIAS líneas, solo apretando Enter
+     adentro de los backticks (con comillas normales eso da error).
+Si el texto es fijo y no tiene ninguna variable ("Hola"), da lo mismo
+usar comillas normales o backticks.
+
+¿Cómo se escribe el ` en el teclado? 
+- Teclado latinoamericano: AltGr + la tecla } (la que está abajo del +,
+  al lado de la {). Aparece recién al tocar la barra espaciadora después.
+- Teclado español (España): la tecla ` ^ (a la derecha de la P) + espacio.
+- En cualquier teclado de Windows: Alt + 96 en el teclado numérico.
+*/
+
+// Mini ejemplo: el mismo mensaje armado de las dos formas
+const alumnoTemplate = "Juan";
+const horasTemplate = 3;
+console.log("Hola " + alumnoTemplate + ", estudiaste " + horasTemplate + " horas"); // con +
+console.log(`Hola ${alumnoTemplate}, estudiaste ${horasTemplate} horas`);           // con backticks
+// Las dos imprimen lo mismo, pero la segunda se lee mucho mejor.
+
+// La trampa de las cuentas con +:
+console.log("Total: " + 2 + 3);  // Total: 23 ❌ junta los textos
+console.log(`Total: ${2 + 3}`);  // Total: 5  ✅ primero suma, después arma el texto
 
 for (let i = 1; i <= 10; i++) {
   console.log(`5 x ${i} = ${5 * i}`);
